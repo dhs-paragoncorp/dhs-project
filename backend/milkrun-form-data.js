@@ -6,30 +6,43 @@ const FORM_SCHEMA = {
             'bulkSemiFgSmall',
             'unloadingPackLarge',
             'unloadingFgLarge',
-            'unloadingFgPallet',
+            'unloadingEmptyPallet',
             'bulkSemiFgIbcPallet'
         ],
-        optionalQuantityKeys: ['unloadingFgPallet'],
+        optionalQuantityKeys: ['unloadingEmptyPallet'],
         answers: {
             linkSubmissionTiming: ['Truk datang tepat waktu (± 5 menit dari standar)'],
-            vehicleArrivalTiming: ['On Time'],
-            remainingGoods: ['Terbawa Semua']
+            vehicleArrivalTiming: ['On Time']
         }
     },
     CHECK_OUT: {
         quantityKeys: [
             'loadingPackEmptySmall',
-            'loadingFgSmall',
+            'loadingFgSmallNdcJ6',
+            'loadingFgSmallNdcJ3',
             'bulkEmptySmall',
             'loadingPackEmptyLarge',
-            'loadingFgLarge',
-            'loadingFgPallet',
+            'loadingFgLargeNdcJ6',
+            'loadingFgLargeNdcJ3',
+            'loadingFgPalletNdcJ6',
+            'loadingFgPalletNdcJ3',
             'bulkEmptyLargeIbc',
             'remainingPackaging',
             'remainingBb',
-            'remainingFg'
+            'remainingFgSmall',
+            'remainingFgLargePallet'
         ],
-        optionalQuantityKeys: ['loadingFgPallet', 'remainingPackaging', 'remainingBb', 'remainingFg'],
+        destinationQuantityKeys: [
+            'loadingFgSmallNdcJ6',
+            'loadingFgSmallNdcJ3',
+            'loadingFgLargeNdcJ6',
+            'loadingFgLargeNdcJ3',
+            'loadingFgPalletNdcJ6',
+            'loadingFgPalletNdcJ3'
+        ],
+        legacyQuantityKeys: ['loadingFgSmall', 'loadingFgLarge', 'loadingFgPallet'],
+        optionalQuantityKeys: ['remainingPackaging', 'remainingBb', 'remainingFgSmall', 'remainingFgLargePallet'],
+        legacyOptionalQuantityKeys: ['loadingFgPallet'],
         answers: {
             vehicleArrivalTiming: ['YA'],
             vehicleDepartureTiming: ['YA'],
@@ -57,20 +70,53 @@ function normalizeMilkrunFormData(eventType, formData) {
         return { success: false, message: 'Jumlah troli dan jawaban form wajib diisi.' };
     }
 
-    const optionalQuantityKeys = schema.optionalQuantityKeys || [];
+    const hasQuantity = key => Object.prototype.hasOwnProperty.call(formData.quantities, key);
+    const hasSplitRemainingFg = eventType === 'CHECK_OUT'
+        && (hasQuantity('remainingFgSmall') || hasQuantity('remainingFgLargePallet'));
+    const useLegacyQuantities = eventType === 'CHECK_OUT'
+        && schema.destinationQuantityKeys
+        && !schema.destinationQuantityKeys.some(hasQuantity)
+        && schema.legacyQuantityKeys.some(hasQuantity);
+    const quantityKeys = useLegacyQuantities
+        ? [...schema.quantityKeys.filter(key => !schema.destinationQuantityKeys.includes(key)), ...schema.legacyQuantityKeys]
+        : schema.quantityKeys;
+    const optionalQuantityKeys = useLegacyQuantities
+        ? [...(schema.optionalQuantityKeys || []), ...(schema.legacyOptionalQuantityKeys || [])]
+        : (schema.optionalQuantityKeys || []);
     const quantities = {};
-    for (const key of schema.quantityKeys) {
-        if (optionalQuantityKeys.includes(key) && !Object.prototype.hasOwnProperty.call(formData.quantities, key)) {
+    for (const key of quantityKeys) {
+        const legacyKey = eventType === 'CHECK_IN' && key === 'unloadingEmptyPallet'
+            ? 'unloadingFgPallet'
+            : null;
+        const hasCurrentValue = hasQuantity(key);
+        const hasLegacyValue = legacyKey && hasQuantity(legacyKey);
+        const isSplitRemainingFg = key === 'remainingFgSmall' || key === 'remainingFgLargePallet';
+        if (optionalQuantityKeys.includes(key) && !hasCurrentValue && !hasLegacyValue
+            && !(isSplitRemainingFg && hasSplitRemainingFg)) {
             quantities[key] = null;
             continue;
         }
-        const rawValue = formData.quantities[key];
+        const rawValue = hasCurrentValue ? formData.quantities[key] : formData.quantities[legacyKey];
         const quantity = Number(rawValue);
         const validType = typeof rawValue === 'number' || typeof rawValue === 'string';
         if (!validType || String(rawValue).trim() === '' || !Number.isInteger(quantity) || quantity < 0 || quantity > 10) {
             return { success: false, message: 'Jumlah setiap kategori troli harus berupa angka 0 sampai 10.' };
         }
         quantities[key] = quantity;
+    }
+
+    if (eventType === 'CHECK_OUT' && !hasSplitRemainingFg) {
+        if (!hasQuantity('remainingFg')) {
+            quantities.remainingFg = null;
+        } else {
+            const rawValue = formData.quantities.remainingFg;
+            const quantity = Number(rawValue);
+            const validType = typeof rawValue === 'number' || typeof rawValue === 'string';
+            if (!validType || String(rawValue).trim() === '' || !Number.isInteger(quantity) || quantity < 0 || quantity > 10) {
+                return { success: false, message: 'Jumlah setiap kategori troli harus berupa angka 0 sampai 10.' };
+            }
+            quantities.remainingFg = quantity;
+        }
     }
 
     const answers = {};
