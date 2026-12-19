@@ -7,6 +7,8 @@ const http = require('http');
 const { Server } = require('socket.io');
 const cors = require('cors');
 const webpush = require('web-push');
+const supabaseStore = require('./supabase-client');
+const { normalizeMilkrunFormData } = require('./milkrun-form-data');
 
 // 1. Inisialisasi 'app'
 const expressApp = express();
@@ -20,6 +22,15 @@ expressApp.use(express.json());
 // ==================== [HEALTH CHECK ROUTE UNTUK UPTIMEROBOT] ====================
 expressApp.get('/', (req, res) => {
     return res.status(200).send('DHS Engine Server is Alive and Running!');
+});
+
+expressApp.get('/api/storage/status', async (req, res) => {
+    const available = await supabaseStore.isAvailable();
+    return res.json({
+        success: available,
+        provider: 'supabase',
+        status: supabaseStore.getStatus()
+    });
 });
 
 expressApp.get('/api/push/public-key', (req, res) => {
@@ -623,7 +634,7 @@ function completeRequestById(id) {
 
     io.emit('ANTREAN_SELESAI_SYNC', id);
     broadcastDataAwal();
-    io.emit('HISTORY_UPDATE', historyLog);
+    io.emit('HISTORY_ROW_ADDED', dataSelesai);
     return dataSelesai;
 }
 
@@ -823,7 +834,7 @@ expressApp.post('/api/request/bb-empty/cancel', (req, res) => {
     historyLog.push(cancelledTask);
     saveHistoryToGoogleSheets(cancelledTask);
     broadcastDataAwal();
-    io.emit('HISTORY_UPDATE', historyLog);
+    io.emit('HISTORY_ROW_ADDED', cancelledTask);
     return res.json({ success: true, data: cancelledTask });
 });
 
@@ -841,6 +852,133 @@ expressApp.get('/api/history', (req, res) => {
         data: historyLog,
         googleSheets: historySheetsReadStatus
     }));
+});
+
+expressApp.get('/api/milkrun/events', async (req, res) => {
+    try {
+        if (!await supabaseStore.isAvailable()) {
+            return res.status(503).json({ success: false, message: 'Supabase belum tersedia.' });
+        }
+        const workDate = String(req.query.date || new Date().toISOString().slice(0, 10));
+        const events = await supabaseStore.getRows('milkrun_events', {
+            eq: { work_date: workDate },
+            order: { column: 'recorded_at', ascending: true }
+        });
+        return res.json({ success: true, data: events });
+    } catch (error) {
+        console.error('Gagal membaca milkrun:', error.message);
+        return res.status(500).json({ success: false, message: 'Data milkrun gagal dibaca.' });
+    }
+});
+
+expressApp.post('/api/milkrun/check-in', async (req, res) => {
+    await supabaseStore.isAvailable();
+    const body = req.body || {};
+    const shift = String(body.shift || currentShift).trim();
+    const ritase = String(body.ritase || '').trim();
+    const driver = String(body.driver || '').trim();
+    const platNomor = String(body.platNomor || body.plat || '').trim().toUpperCase();
+    const workDate = String(body.workDate || new Date().toISOString().slice(0, 10));
+    const formData = normalizeMilkrunFormData('CHECK_IN', body.formData);
+
+    if (!shift || !ritase || !platNomor) {
+        return res.status(400).json({ success: false, message: 'Shift, ritase, dan plat nomor wajib diisi.' });
+    }
+    if (body.formData && !driver) {
+        return res.status(400).json({ success: false, message: 'Driver wajib diisi.' });
+    }
+    if (!formData.success) {
+        return res.status(400).json({ success: false, message: formData.message });
+    }
+
+    try {
+        const existing = await supabaseStore.getRows('milkrun_events', {
+            eq: { work_date: workDate, shift, ritase, plat_nomor: platNomor, event_type: 'CHECK_IN', status: 'ACTIVE' },
+            limit: 1
+        });
+        if (existing.length > 0) {
+            return res.status(409).json({ success: false, message: 'Mobil sudah melakukan check-in pada ritase ini.' });
+        }
+
+        const event = await supabaseStore.insertRow('milkrun_events', {
+            work_date: workDate,
+            shift,
+            ritase,
+            event_type: 'CHECK_IN',
+            driver,
+            plat_nomor: platNomor,
+            troli_kosong: Math.max(0, Number(body.troliKosong || body.troli_kosong || 0)),
+            troli_isi: 0,
+            recorded_by: String(body.recordedBy || '').trim() || null,
+            data: formData.data ? { googleForm: formData.data } : {}
+        });
+
+        io.emit('MILKRUN_EVENT_UPDATE', event);
+        io.emit('MILKRUN_CHECKIN_SUBMIT_ACK', { success: true, data: event });
+        return res.status(201).json({ success: true, data: event });
+    } catch (error) {
+        console.error('Gagal menyimpan milkrun check-in:', error.message);
+        return res.status(500).json({ success: false, message: 'Check-in milkrun gagal disimpan.' });
+    }
+});
+
+expressApp.post('/api/milkrun/check-out', async (req, res) => {
+    await supabaseStore.isAvailable();
+    const body = req.body || {};
+    const shift = String(body.shift || currentShift).trim();
+    const ritase = String(body.ritase || '').trim();
+    const driver = String(body.driver || '').trim();
+    const platNomor = String(body.platNomor || body.plat || '').trim().toUpperCase();
+    const workDate = String(body.workDate || new Date().toISOString().slice(0, 10));
+    const formData = normalizeMilkrunFormData('CHECK_OUT', body.formData);
+
+    if (!shift || !ritase || !platNomor) {
+        return res.status(400).json({ success: false, message: 'Shift, ritase, dan plat nomor wajib diisi.' });
+    }
+    if (body.formData && !driver) {
+        return res.status(400).json({ success: false, message: 'Driver wajib diisi.' });
+    }
+    if (!formData.success) {
+        return res.status(400).json({ success: false, message: formData.message });
+    }
+
+    try {
+        const checkIn = await supabaseStore.getRows('milkrun_events', {
+            eq: { work_date: workDate, shift, ritase, plat_nomor: platNomor, event_type: 'CHECK_IN', status: 'ACTIVE' },
+            limit: 1
+        });
+        if (checkIn.length === 0) {
+            return res.status(409).json({ success: false, message: 'Mobil belum melakukan check-in pada ritase ini.' });
+        }
+
+        const existingCheckout = await supabaseStore.getRows('milkrun_events', {
+            eq: { work_date: workDate, shift, ritase, plat_nomor: platNomor, event_type: 'CHECK_OUT', status: 'ACTIVE' },
+            limit: 1
+        });
+        if (existingCheckout.length > 0) {
+            return res.status(409).json({ success: false, message: 'Mobil sudah melakukan check-out pada ritase ini.' });
+        }
+
+        const event = await supabaseStore.insertRow('milkrun_events', {
+            work_date: workDate,
+            shift,
+            ritase,
+            event_type: 'CHECK_OUT',
+            driver: driver || String(checkIn[0].driver || '').trim(),
+            plat_nomor: platNomor,
+            troli_kosong: 0,
+            troli_isi: Math.max(0, Number(body.troliIsi || body.troli_isi || 0)),
+            recorded_by: String(body.recordedBy || '').trim() || null,
+            data: formData.data ? { googleForm: formData.data } : {}
+        });
+
+        io.emit('MILKRUN_EVENT_UPDATE', event);
+        io.emit('MILKRUN_CHECKOUT_SUBMIT_ACK', { success: true, data: event });
+        return res.status(201).json({ success: true, data: event });
+    } catch (error) {
+        console.error('Gagal menyimpan milkrun check-out:', error.message);
+        return res.status(500).json({ success: false, message: 'Check-out milkrun gagal disimpan.' });
+    }
 });
 
 // API Kirim Troli ke Lift
@@ -914,6 +1052,58 @@ io.on('connection', (socket) => {
 
 expressApp.get('/api/current-shift', (req, res) => {
     res.json({ shift: currentShift });
+});
+
+expressApp.post('/api/gps/location', async (req, res) => {
+    try {
+        if (!await supabaseStore.isAvailable()) {
+            return res.status(503).json({ success: false, message: 'Supabase belum tersedia.' });
+        }
+
+        const platNomor = String(req.body?.platNomor || '').trim().toUpperCase();
+        const latitude = Number(req.body?.latitude);
+        const longitude = Number(req.body?.longitude);
+        if (!platNomor || !Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+            return res.status(400).json({ success: false, message: 'Plat nomor dan koordinat wajib diisi.' });
+        }
+        if (latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) {
+            return res.status(400).json({ success: false, message: 'Koordinat GPS tidak valid.' });
+        }
+
+        const location = await supabaseStore.upsertRows('driver_locations', [{
+            plat_nomor: platNomor,
+            driver_name: String(req.body?.driverName || '').trim() || null,
+            latitude,
+            longitude,
+            accuracy: Number.isFinite(Number(req.body?.accuracy)) ? Number(req.body.accuracy) : null,
+            speed: Number.isFinite(Number(req.body?.speed)) ? Number(req.body.speed) : null,
+            heading: Number.isFinite(Number(req.body?.heading)) ? Number(req.body.heading) : null,
+            active: true,
+            recorded_at: new Date().toISOString(),
+            updated_at: new Date().toISOString()
+        }], { onConflict: 'plat_nomor' });
+
+        io.emit('DRIVER_LOCATION_UPDATE', location[0]);
+        return res.json({ success: true, data: location[0] });
+    } catch (error) {
+        console.error('Gagal menyimpan lokasi driver:', error.message);
+        return res.status(500).json({ success: false, message: 'Lokasi driver gagal disimpan.' });
+    }
+});
+
+expressApp.get('/api/gps/drivers', async (req, res) => {
+    try {
+        if (!await supabaseStore.isAvailable()) {
+            return res.status(503).json({ success: false, message: 'Supabase belum tersedia.' });
+        }
+        const locations = await supabaseStore.getRows('driver_locations', {
+            order: { column: 'updated_at', ascending: false }
+        });
+        return res.json({ success: true, data: locations });
+    } catch (error) {
+        console.error('Gagal membaca lokasi driver:', error.message);
+        return res.status(500).json({ success: false, message: 'Lokasi driver gagal dibaca.' });
+    }
 });
 
 const PORT = process.env.PORT || 3000;
