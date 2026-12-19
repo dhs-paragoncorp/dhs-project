@@ -59,6 +59,28 @@
             padding-bottom: 14px; 
             margin-bottom: 18px; 
         }
+        .slide-countdown-lamp {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            width: 100%;
+            height: 8px;
+            overflow: hidden;
+            background: linear-gradient(90deg, rgba(14, 116, 144, .08), rgba(56, 189, 248, .2), rgba(14, 116, 144, .08));
+        }
+        .slide-countdown-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: block;
+            width: 0;
+            height: 100%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, #0ea5e9, #38bdf8 28%, #a855f7 58%, #f43f5e 82%, #ef4444);
+            box-shadow: 0 0 14px rgba(56, 189, 248, .65), 0 0 10px rgba(239, 68, 68, .45);
+            transition: width .25s linear;
+        }
         .header-title-area { display: flex; align-items: center; gap: 15px; }
         .menu-toggle-btn { background: rgba(255,255,255,0.05); border: 1px solid var(--panel-border); width: 42px; height: 42px; border-radius: 12px; color: var(--text-main); font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
         .menu-toggle-btn:hover { background: rgba(255,255,255,0.1); }
@@ -567,26 +589,43 @@
             .multi-cards-grid { grid-template-columns: 1fr; }
         }
         @media (min-width: 701px) {
-            body.board-4-active { height: 100vh; }
+            body.board-4-active { height: 100vh; padding-bottom: 60px; }
             body.board-4-active .monitor-container { min-height: 0; }
             body.board-4-active .slider-container { min-height: 0; }
             body.board-4-active .header { padding-bottom: 8px; margin-bottom: 10px; }
             body.board-4-active .menu-toggle-btn { width: 36px; height: 36px; }
             body.board-4-active .time-display { font-size: 24px; }
             body.board-4-active .date-display { font-size: 10px; }
-            body.board-4-active .milkrun-board-inner { gap: 7px; }
+            body.board-4-active .milkrun-board-inner { gap: 4px; }
             body.board-4-active .milkrun-board-heading { gap: 8px; }
             body.board-4-active .milkrun-board-heading h2 { font-size: 14px; }
             body.board-4-active .shift-toggle { padding: 6px 11px; }
             body.board-4-active .milkrun-refresh { padding: 6px 10px; }
             body.board-4-active .milkrun-monitor-grid { gap: 6px; }
-            body.board-4-active .milkrun-monitor-panel { min-height: 0; padding: 6px; }
-            body.board-4-active .milkrun-monitor-panel h3 { margin-bottom: 4px; font-size: 11px; }
-            body.board-4-active .milkrun-summary-table caption { padding: 2px 0; font-size: 10px; }
-            body.board-4-active .milkrun-summary-table th { padding: 2px; font-size: 10px; line-height: 1; }
-            body.board-4-active .milkrun-summary-table td { padding: 2px; font-size: 10px; line-height: 1; }
-            body.board-4-active .milkrun-summary-table tbody tr { height: 20px; }
-            body.board-4-active .milkrun-activity-details > summary { padding: 6px 10px; }
+            body.board-4-active .milkrun-monitor-panel { min-height: 0; padding: 4px; }
+            body.board-4-active .milkrun-monitor-panel h3 { margin-bottom: 3px; font-size: 11px; }
+            body.board-4-active .milkrun-summary-table caption { padding: 3px 0; font-size: 11px; }
+            body.board-4-active .milkrun-summary-table th { padding: 3px 2px; font-size: 11px; line-height: 1.05; white-space: normal; }
+            body.board-4-active .milkrun-summary-table td { padding: 4px 3px; font-size: 12px; line-height: 1.05; }
+            body.board-4-active .milkrun-summary-table tbody tr { height: 26px; }
+            body.board-4-active .milkrun-activity-details > summary { padding: 2px 6px; font-size: 9px; }
+            body.board-4-active .factory-footer { bottom: 8px; }
+        }
+        @media (min-width: 701px) and (min-height: 850px) {
+            body.board-4-active .milkrun-monitor-panel { padding: 6px; }
+            body.board-4-active .milkrun-monitor-panel h3 { margin-bottom: 5px; font-size: 13px; }
+            body.board-4-active .milkrun-summary-table caption { padding: 4px 0; font-size: 12px; }
+            body.board-4-active .milkrun-summary-table th { padding: 3px 2px; font-size: 11px; line-height: 1.05; }
+            body.board-4-active .milkrun-summary-table td { padding: 4px 3px; font-size: 14px; line-height: 1.05; }
+            body.board-4-active .milkrun-summary-table tbody tr { height: 27px; }
+        }
+        @media (min-width: 701px) and (min-height: 1000px) {
+            body.board-4-active .milkrun-monitor-panel { padding: 8px; }
+            body.board-4-active .milkrun-monitor-panel h3 { margin-bottom: 6px; font-size: 14px; }
+            body.board-4-active .milkrun-summary-table caption { padding: 5px 0; font-size: 13px; }
+            body.board-4-active .milkrun-summary-table th { padding: 5px 3px; font-size: 13px; line-height: 1.05; }
+            body.board-4-active .milkrun-summary-table td { padding: 7px 4px; font-size: 15px; line-height: 1.05; }
+            body.board-4-active .milkrun-summary-table tbody tr { height: 34px; }
         }
         @media (min-width: 1200px) {
             body.board-4-active .milkrun-monitor-grid {
@@ -665,6 +704,9 @@
     </div>
 </div>
 
+<div class="slide-countdown-lamp" id="slideCountdownTrack" role="progressbar" aria-label="Progres menuju pergantian slide" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span class="slide-countdown-progress" id="slideCountdownProgress"></span>
+</div>
 <div class="monitor-container">
     <div class="header">
         <div class="header-title-area">
@@ -679,7 +721,6 @@
             <div class="date-display" id="dateText">-</div>
         </div>
     </div>
-
     <div class="fg-achievement-card" aria-label="Capaian pengiriman FG per hari dan shift">
         <div class="fg-achievement-shifts">
             <div class="fg-shift-stat" title="Shift 1 · 07:00–14:50"><span>SHIFT 1</span><strong id="fgShift1Total">0</strong></div>
@@ -1004,39 +1045,48 @@
             { key: 'bulkSemiFgSmall', label: 'Bulk/semi-FG kecil' },
             { key: 'unloadingPackLarge', label: 'Pack besar' },
             { key: 'unloadingFgLarge', label: 'FG besar' },
-            { key: 'unloadingFgPallet', label: 'FG pallet' },
+            { key: 'unloadingEmptyPallet', label: 'Pallet kosong' },
             { key: 'bulkSemiFgIbcPallet', label: 'Bulk/semi-FG IBC/pallet' }
         ],
         CHECK_OUT: [
             { key: 'loadingPackEmptySmall', label: 'Pack kosong kecil' },
-            { key: 'loadingFgSmall', label: 'FG kecil' },
+            { key: 'loadingFgSmallNdcJ6', label: 'FG kecil • NDC J6' },
+            { key: 'loadingFgSmallNdcJ3', label: 'FG kecil • NDC J3' },
             { key: 'bulkEmptySmall', label: 'Bulk kosong kecil' },
             { key: 'loadingPackEmptyLarge', label: 'Pack kosong besar' },
-            { key: 'loadingFgLarge', label: 'FG besar' },
-            { key: 'loadingFgPallet', label: 'FG pallet' },
+            { key: 'loadingFgLargeNdcJ6', label: 'FG besar • NDC J6' },
+            { key: 'loadingFgLargeNdcJ3', label: 'FG besar • NDC J3' },
+            { key: 'loadingFgPalletNdcJ6', label: 'FG pallet • NDC J6' },
+            { key: 'loadingFgPalletNdcJ3', label: 'FG pallet • NDC J3' },
+            { key: 'loadingFgSmall', label: 'FG kecil (tujuan NDC belum tercatat)', legacy: true },
+            { key: 'loadingFgLarge', label: 'FG besar (tujuan NDC belum tercatat)', legacy: true },
+            { key: 'loadingFgPallet', label: 'FG pallet (tujuan NDC belum tercatat)', legacy: true },
             { key: 'bulkEmptyLargeIbc', label: 'Bulk kosong besar/IBC' },
             { key: 'remainingPackaging', label: 'Sisa Packaging' },
             { key: 'remainingBb', label: 'Sisa BB' },
-            { key: 'remainingFg', label: 'Sisa FG' }
+            { key: 'remainingFgSmall', label: 'Sisa FG troli kecil' },
+            { key: 'remainingFgLargePallet', label: 'Sisa FG pallet + troli besar' },
+            { key: 'remainingFg', label: 'Sisa FG gabungan (belum dipisah)', legacy: true }
         ]
     };
     const MILKRUN_SUMMARY_COLUMNS = {
         CHECK_IN: [
             { label: 'Packaging', fields: [{ key: 'unloadingPackLarge', label: 'Besar/pallet' }, { key: 'unloadingPackSmall', label: 'Kecil' }] },
             { label: 'BB', fields: [{ key: 'bulkSemiFgSmall', label: 'Kecil' }, { key: 'bulkSemiFgIbcPallet', label: 'IBC/pallet' }] },
-            { label: 'FG', fields: [{ key: 'unloadingFgSmall', label: 'Kecil' }, { key: 'unloadingFgLarge', label: 'Besar' }, { key: 'unloadingFgPallet', label: 'Pallet' }] }
+            { label: 'FG', fields: [{ key: 'unloadingFgSmall', label: 'Kecil' }, { key: 'unloadingFgLarge', label: 'Besar' }] },
+            { label: 'Pallet kosong', fields: [{ key: 'unloadingEmptyPallet', label: 'Qty' }] }
         ],
         CHECK_OUT: [
             { label: 'Packaging', fields: [{ key: 'loadingPackEmptyLarge', label: 'Besar/pallet' }, { key: 'loadingPackEmptySmall', label: 'Kecil' }, { key: 'remainingPackaging', label: 'Sisa' }] },
             { label: 'BB', fields: [{ key: 'bulkEmptySmall', label: 'Kecil' }, { key: 'bulkEmptyLargeIbc', label: 'IBC/pallet' }, { key: 'remainingBb', label: 'Sisa' }] },
-            { label: 'FG', fields: [{ key: 'loadingFgSmall', label: 'Kecil' }, { key: 'loadingFgLarge', label: 'Besar' }, { key: 'loadingFgPallet', label: 'Pallet' }, { key: 'remainingFg', label: 'Sisa' }] }
+            { label: 'FG kecil', fields: [{ key: 'loadingFgSmallNdcJ6', label: 'NDC J6' }, { key: 'loadingFgSmallNdcJ3', label: 'NDC J3' }, { key: 'remainingFgSmall', label: 'Sisa' }] },
+            { label: 'FG besar + pallet', fields: [{ key: 'loadingFgLargeNdcJ6', label: 'Besar J6' }, { key: 'loadingFgLargeNdcJ3', label: 'Besar J3' }, { key: 'loadingFgPalletNdcJ6', label: 'Pallet J6' }, { key: 'loadingFgPalletNdcJ3', label: 'Pallet J3' }, { key: 'remainingFgLargePallet', label: 'Sisa' }] }
         ]
     };
     const MILKRUN_ANSWER_LABELS = {
         CHECK_IN: [
             { key: 'linkSubmissionTiming', label: 'Pengisian link tepat waktu' },
-            { key: 'vehicleArrivalTiming', label: 'Kedatangan mobil' },
-            { key: 'remainingGoods', label: 'Barang tertinggal' }
+            { key: 'vehicleArrivalTiming', label: 'Kedatangan mobil' }
         ],
         CHECK_OUT: [
             { key: 'vehicleArrivalTiming', label: 'Mobil datang tepat waktu' },
@@ -1105,7 +1155,9 @@
         const quantityGrid = document.createElement('div');
         quantityGrid.className = 'milkrun-detail-grid';
         const quantities = formData.quantities || {};
-        MILKRUN_QUANTITY_LABELS[eventType].forEach(field => {
+        MILKRUN_QUANTITY_LABELS[eventType]
+            .filter(field => !field.legacy || Object.prototype.hasOwnProperty.call(quantities, field.key))
+            .forEach(field => {
             const rawValue = quantities[field.key];
             const value = rawValue !== null && rawValue !== undefined && rawValue !== '' && Number.isFinite(Number(rawValue))
                 ? String(rawValue)
@@ -1223,7 +1275,9 @@
             const quantities = formData && formData.quantities;
             if (!quantities) return;
             columns.forEach(column => {
-                const rawValue = quantities[column.key];
+                const rawValue = quantities[column.key] !== undefined
+                    ? quantities[column.key]
+                    : column.key === 'unloadingEmptyPallet' ? quantities.unloadingFgPallet : undefined;
                 if (rawValue === null || rawValue === undefined || rawValue === '') return;
                 const quantity = Number(rawValue);
                 if (Number.isFinite(quantity) && quantity >= 0) {
@@ -1791,6 +1845,9 @@
     const autoSlideStorageKey = 'dhs_kfg_auto_slide_seconds';
     const savedAutoSlideDuration = Number(localStorage.getItem(autoSlideStorageKey));
     let autoSlideDurationSeconds = autoSlideDurations.includes(savedAutoSlideDuration) ? savedAutoSlideDuration : 30;
+    let autoSlideCycleStartedAt = Date.now();
+    let autoSlideCycleDurationMs = autoSlideDurationSeconds * 1000;
+    let autoSlideNextAt = autoSlideCycleStartedAt + autoSlideCycleDurationMs;
     const autoSlideDurationSelect = document.getElementById('autoSlideDuration');
     if (autoSlideDurationSelect) {
         autoSlideDurationSelect.value = String(autoSlideDurationSeconds);
@@ -1815,19 +1872,43 @@
             ? 0
             : (currentAutoIndex + 1) % autoSlideBoardIndexes.length];
         showBoard(currentBoard);
+        autoSlideCycleStartedAt = Date.now();
+        autoSlideCycleDurationMs = autoSlideDurationSeconds * 1000;
+        autoSlideNextAt = autoSlideCycleStartedAt + autoSlideCycleDurationMs;
     }
 
     function startAutoSlide() {
         if (autoSlideInterval) clearInterval(autoSlideInterval);
+        autoSlideCycleStartedAt = Date.now();
+        autoSlideCycleDurationMs = autoSlideDurationSeconds * 1000;
+        autoSlideNextAt = autoSlideCycleStartedAt + autoSlideCycleDurationMs;
         autoSlideInterval = setInterval(autoSlide, autoSlideDurationSeconds * 1000);
     }
 
     function pauseAutoSlide() {
         if (autoSlideInterval) clearInterval(autoSlideInterval);
         if (autoSlideRestartTimeout) clearTimeout(autoSlideRestartTimeout);
+        autoSlideCycleStartedAt = Date.now();
+        autoSlideCycleDurationMs = (60 + autoSlideDurationSeconds) * 1000;
+        autoSlideNextAt = autoSlideCycleStartedAt + autoSlideCycleDurationMs;
         autoSlideRestartTimeout = setTimeout(startAutoSlide, 60000);
     }
 
+    function updateAutoSlideCountdown() {
+        const progress = document.getElementById('slideCountdownProgress');
+        const track = document.getElementById('slideCountdownTrack');
+        if (!progress || !track) return;
+
+        const remainingMs = Math.max(0, autoSlideNextAt - Date.now());
+        const percent = autoSlideCycleDurationMs > 0
+            ? Math.min(100, Math.max(0, ((autoSlideCycleDurationMs - remainingMs) / autoSlideCycleDurationMs) * 100))
+            : 0;
+
+        progress.style.width = `${percent}%`;
+        track.setAttribute('aria-valuenow', String(Math.round(percent)));
+    }
+
+    setInterval(updateAutoSlideCountdown, 250);
     startAutoSlide();
 
     window.tvSelesaiInstanLnt1 = function(id) {
@@ -1867,6 +1948,15 @@
             const el = document.getElementById(`timer-${id}`);
             if(el) el.innerText = `⏰ ${String(Math.floor(selisih / 60)).padStart(2, '0')}:${String(selisih % 60).padStart(2, '0')}`;
         }, 1000);
+    }
+
+    function getItemTimerEpoch(item, now = Date.now()) {
+        let epoch = item.waktuEpoch;
+        if (item.jenisMedia === 'FG_FULL') {
+            epoch = item.waktuReleaseEpoch || parseWaktuToEpoch(item.waktuRelease) || epoch;
+        }
+        if (!epoch || Math.abs(now - epoch) > 86400000) epoch = now;
+        return epoch;
     }
 
     function parseWaktuToEpoch(waktuStr) {
@@ -1934,13 +2024,7 @@
             // Tombol Sudah Diterima untuk Lantai 1 dihapus sesuai permintaan
             let btnHtml = ''; 
             
-            let epochValid = item.waktuEpoch; 
-            if (item.jenisMedia === 'FG_FULL') {
-                epochValid = item.waktuReleaseEpoch || parseWaktuToEpoch(item.waktuRelease) || item.waktuEpoch;
-            }
-
-            const now = Date.now();
-            if (!epochValid || Math.abs(now - epochValid) > 86400000) epochValid = now;
+            const epochValid = getItemTimerEpoch(item);
 
             const dateObj = new Date(epochValid);
             const tanggalStr = dateObj.toLocaleDateString('id-ID');

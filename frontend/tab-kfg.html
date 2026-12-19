@@ -81,9 +81,31 @@
         .lbl-status-delivered { font-size: 11px; font-weight: 800; color: #10b981; background: rgba(16, 185, 129, 0.1); padding: 6px 12px; border-radius: 8px; }
         .empty { text-align: center; color: var(--text-sub); padding: 35px 20px; font-weight: 700; font-size: 13px; border: 2px dashed var(--border); border-radius: 14px; }
 
-        .nav-bottom { position: fixed; bottom: 36px; left: 50%; transform: translateX(-50%); width: 100%; max-width: 440px; background: var(--nav-bg); border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; padding: 10px 0; z-index: 99; }
+        .nav-bottom { position: fixed; bottom: 54px; left: 50%; transform: translateX(-50%); width: 100%; max-width: 440px; background: var(--nav-bg); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 10px 0; z-index: 99; }
         .nav-btn { background: none; border: none; color: var(--text-sub); font-weight: 800; font-size: 13px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; }
         .nav-btn.active { color: #38bdf8; }
+        .milkrun-recap-toolbar { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; }
+        .milkrun-recap-toolbar label { display: flex; flex-direction: column; gap: 5px; color: var(--text-sub); font-size: 11px; font-weight: 800; text-transform: uppercase; }
+        .milkrun-recap-toolbar input { min-height: 40px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg-card); color: var(--text-main); font: inherit; }
+        .milkrun-recap-refresh, .milkrun-edit-button { min-height: 40px; padding: 8px 12px; border: 0; border-radius: 9px; background: #2563eb; color: white; font-weight: 800; cursor: pointer; }
+        .milkrun-edit-button { min-height: 34px; background: #0f766e; }
+        .milkrun-recap-status { margin: 0; color: var(--text-sub); font-size: 12px; font-weight: 700; }
+        .milkrun-recap-status.error { color: #fca5a5; }
+        .milkrun-recap-table-wrap { width: 100%; overflow: auto; border: 1px solid var(--border); border-radius: 12px; }
+        .milkrun-recap-table { width: 100%; min-width: 900px; border-collapse: collapse; background: var(--bg-card); font-size: 12px; }
+        .milkrun-recap-table th, .milkrun-recap-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+        .milkrun-recap-table th { position: sticky; top: 0; background: var(--nav-bg); color: var(--text-sub); font-size: 10px; text-transform: uppercase; letter-spacing: .4px; }
+        .milkrun-recap-table tbody tr:last-child td { border-bottom: 0; }
+        .milkrun-recap-type { font-weight: 900; white-space: nowrap; }
+        .milkrun-recap-type.check-in { color: #38bdf8; }
+        .milkrun-recap-type.check-out { color: #34d399; }
+        .milkrun-recap-details summary { color: #7dd3fc; font-weight: 800; cursor: pointer; white-space: nowrap; }
+        .milkrun-recap-details table { margin-top: 8px; border-collapse: collapse; min-width: 340px; }
+        .milkrun-recap-details td { padding: 4px 8px; border: 1px solid var(--border); font-size: 11px; }
+        .milkrun-recap-details td:first-child { color: var(--text-sub); }
+        .milkrun-recap-empty { padding: 18px !important; color: var(--text-sub); text-align: center !important; }
+        .milkrun-edit-legacy-notice { margin: 0 0 10px; padding: 9px 10px; border: 1px solid rgba(245,158,11,.35); border-radius: 9px; background: rgba(245,158,11,.1); color: #fcd34d; font-size: 11px; line-height: 1.4; font-weight: 700; }
+        @media (max-width: 420px) { .nav-btn { font-size: 10px; } }
 
         /* 💬 FLOATING WHATSAPP-STYLE NOTIFICATION BANNER */
         .overlay-popup { position: fixed; top: -120px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 400px; z-index: 1000; opacity: 0; pointer-events: none; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
@@ -144,6 +166,76 @@
         .btn-submit-form:disabled { cursor: wait; opacity: .7; }
         .btn-close-popup:focus-visible, .btn-submit-form:focus-visible { outline: 3px solid #facc15; outline-offset: 3px; }
         @media (max-width: 380px) { .quantity-grid { grid-template-columns: minmax(0, 1fr); } }
+        @media (min-width: 600px) {
+            body { padding: 20px 24px 100px; }
+            .container { max-width: 900px; gap: 24px; }
+            .tab-content.active { gap: 24px; }
+            .factory-footer {
+                left: 50%;
+                right: auto;
+                width: calc(100% - 48px);
+                max-width: 900px;
+                transform: translateX(-50%);
+            }
+            .nav-bottom {
+                bottom: 54px;
+                left: 50%;
+                width: calc(100% - 48px);
+                max-width: 900px;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+            .form-box {
+                max-width: 1000px;
+                max-height: calc(100dvh - 16px);
+                padding: 16px 20px 14px;
+            }
+            .modal-milkrun { padding: 8px; }
+            #milkrunForm {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                column-gap: 12px;
+            }
+            #formRitaseGroup,
+            #groupTroliIn,
+            #groupTroliOut,
+            #groupAnswersIn,
+            #groupAnswersOut,
+            #formHelper,
+            #formFeedback,
+            #btnSubmitForm {
+                grid-column: 1 / -1;
+            }
+            #milkrunForm > .form-group { margin-bottom: 6px; }
+            .form-description { margin-bottom: 8px; }
+            .milkrun-fieldset { margin-bottom: 6px; padding: 8px 10px 0; }
+            .quantity-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 8px; }
+            .quantity-grid .form-group { gap: 4px; margin-bottom: 5px; }
+            .milkrun-answer-section {
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                column-gap: 8px;
+                margin-bottom: 6px;
+                padding: 8px 10px 1px;
+            }
+            .milkrun-answer-section h4 { grid-column: 1 / -1; margin-bottom: 6px; }
+            .milkrun-answer-section .form-group { gap: 4px; margin-bottom: 5px; }
+            .milkrun-answer-section .form-group label,
+            .quantity-grid .form-group label { font-size: 10px; line-height: 1.2; }
+            .form-group input, .form-group select { min-height: 44px; padding: 8px 10px; }
+            .btn-submit-form { min-height: 44px; padding: 10px; margin-top: 6px; }
+        }
+        @media (min-width: 600px) and (max-height: 760px) {
+            .form-box { padding-top: 16px; padding-bottom: 14px; }
+            .form-box h3 { font-size: 17px; }
+            .form-description { margin-bottom: 8px; }
+            .form-group input, .form-group select { min-height: 40px; padding: 8px 10px; }
+            .milkrun-fieldset { margin-bottom: 6px; padding-top: 7px; }
+            .milkrun-answer-section { margin-bottom: 6px; padding-top: 7px; }
+            .btn-submit-form { min-height: 42px; padding: 10px; }
+        }
+        @media (min-width: 760px) {
+            .quantity-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+        }
     </style>
     <link rel="stylesheet" href="dhs-premium.css">
 </head>
@@ -173,9 +265,10 @@
         <button type="button" class="btn-close-popup" id="btnCloseMilkrun" style="position:absolute; top:15px; right:15px;" onclick="tutupFormMilkrun()" aria-label="Tutup form">×</button>
         <h3 id="formTitle">MILKRUN CHECK-IN</h3>
         <p id="formDescription" class="form-description">Catat kendaraan dan jumlah troli sesuai kondisi aktual.</p>
+        <p id="milkrunEditLegacyNotice" class="milkrun-edit-legacy-notice" hidden></p>
         <form id="milkrunForm" onsubmit="submitFormMilkrun(event)">
             <input type="hidden" id="formType" value="in">
-            <div class="form-group">
+            <div class="form-group" id="formRitaseGroup">
                 <label for="formRitase">Pilih Ritase</label>
                 <select id="formRitase" required onchange="updateMilkrunRitaseInfo()">
                     <option value="" selected disabled>Pilih ritase...</option>
@@ -226,7 +319,7 @@
                     <div class="form-group"><label for="formInBulkSmall">Qty Bulk/semi-FG (troli kecil)</label><select id="formInBulkSmall" data-milkrun-quantity="bulkSemiFgSmall" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
                     <div class="form-group"><label for="formInPackLarge">Qty Unloading Troli Pack (Besar)</label><select id="formInPackLarge" data-milkrun-quantity="unloadingPackLarge" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
                     <div class="form-group"><label for="formInFgLarge">Qty Unloading Troli FG (Besar)</label><select id="formInFgLarge" data-milkrun-quantity="unloadingFgLarge" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
-                    <div class="form-group"><label for="formInFgPallet">Qty Unloading Troli FG (Pallet)</label><select id="formInFgPallet" data-milkrun-quantity="unloadingFgPallet" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
+                    <div class="form-group"><label for="formInEmptyPallet">Qty Unloading Pallet Kosong</label><select id="formInEmptyPallet" data-milkrun-quantity="unloadingEmptyPallet" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
                     <div class="form-group"><label for="formInBulkLarge">Qty Bulk/semi-FG (IBC/pallet)</label><select id="formInBulkLarge" data-milkrun-quantity="bulkSemiFgIbcPallet" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
                 </div>
             </fieldset>
@@ -234,15 +327,19 @@
                 <legend>Jumlah Loading</legend>
                 <div class="quantity-grid">
                     <div class="form-group"><label for="formOutPackSmall">Qty Loading Troli Pack Kosong (Kecil)</label><select id="formOutPackSmall" data-milkrun-quantity="loadingPackEmptySmall" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
-                    <div class="form-group"><label for="formOutFgSmall">Qty Loading Troli FG (Kecil)</label><select id="formOutFgSmall" data-milkrun-quantity="loadingFgSmall" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
+                    <div class="form-group"><label for="formOutFgSmallJ6">Qty Loading FG Kecil • NDC J6</label><select id="formOutFgSmallJ6" data-milkrun-quantity="loadingFgSmallNdcJ6" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
+                    <div class="form-group"><label for="formOutFgSmallJ3">Qty Loading FG Kecil • NDC J3</label><select id="formOutFgSmallJ3" data-milkrun-quantity="loadingFgSmallNdcJ3" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
                     <div class="form-group"><label for="formOutBulkSmall">Qty Troli Bulk Kosong (Kecil)</label><select id="formOutBulkSmall" data-milkrun-quantity="bulkEmptySmall" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
                     <div class="form-group"><label for="formOutPackLarge">Qty Loading Troli Pack Kosong (Besar)</label><select id="formOutPackLarge" data-milkrun-quantity="loadingPackEmptyLarge" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
-                    <div class="form-group"><label for="formOutFgLarge">Qty Loading Troli FG (Besar)</label><select id="formOutFgLarge" data-milkrun-quantity="loadingFgLarge" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
-                    <div class="form-group"><label for="formOutFgPallet">Qty Loading Troli FG (Pallet)</label><select id="formOutFgPallet" data-milkrun-quantity="loadingFgPallet" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
+                    <div class="form-group"><label for="formOutFgLargeJ6">Qty Loading FG Troli Besar • NDC J6</label><select id="formOutFgLargeJ6" data-milkrun-quantity="loadingFgLargeNdcJ6" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
+                    <div class="form-group"><label for="formOutFgLargeJ3">Qty Loading FG Troli Besar • NDC J3</label><select id="formOutFgLargeJ3" data-milkrun-quantity="loadingFgLargeNdcJ3" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
+                    <div class="form-group"><label for="formOutFgPalletJ6">Qty Loading FG Pallet • NDC J6</label><select id="formOutFgPalletJ6" data-milkrun-quantity="loadingFgPalletNdcJ6" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
+                    <div class="form-group"><label for="formOutFgPalletJ3">Qty Loading FG Pallet • NDC J3</label><select id="formOutFgPalletJ3" data-milkrun-quantity="loadingFgPalletNdcJ3" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
                     <div class="form-group"><label for="formOutBulkLarge">Qty Troli Bulk Kosong (Besar/IBC)</label><select id="formOutBulkLarge" data-milkrun-quantity="bulkEmptyLargeIbc" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
                     <div class="form-group"><label for="formOutSisaPackaging">Qty Sisa Packaging</label><select id="formOutSisaPackaging" data-milkrun-quantity="remainingPackaging" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
                     <div class="form-group"><label for="formOutSisaBb">Qty Sisa BB</label><select id="formOutSisaBb" data-milkrun-quantity="remainingBb" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
-                    <div class="form-group"><label for="formOutSisaFg">Qty Sisa FG</label><select id="formOutSisaFg" data-milkrun-quantity="remainingFg" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
+                    <div class="form-group"><label for="formOutSisaFgSmall">Qty Sisa FG Troli Kecil</label><select id="formOutSisaFgSmall" data-milkrun-quantity="remainingFgSmall" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
+                    <div class="form-group"><label for="formOutSisaFgLargePallet">Qty Sisa FG Pallet + Troli Besar</label><select id="formOutSisaFgLargePallet" data-milkrun-quantity="remainingFgLargePallet" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
                 </div>
             </fieldset>
 
@@ -270,17 +367,6 @@
                 <div class="form-group form-other-field" id="formInArrivalOtherGroup" hidden>
                     <label for="formInArrivalOther">Keterangan Kedatangan</label>
                     <input type="text" id="formInArrivalOther" placeholder="Tuliskan keterangan">
-                </div>
-                <div class="form-group">
-                    <label for="formInGoodsLeft">Barang yang tertinggal di rit ini?</label>
-                    <select id="formInGoodsLeft" data-milkrun-answer="remainingGoods" data-other-input="formInGoodsLeftOther" required>
-                        <option value="" selected disabled>Pilih jawaban...</option>
-                        <option>Terbawa Semua</option><option value="OTHER">Yang lain</option>
-                    </select>
-                </div>
-                <div class="form-group form-other-field" id="formInGoodsLeftOtherGroup" hidden>
-                    <label for="formInGoodsLeftOther">Barang yang Tertinggal</label>
-                    <input type="text" id="formInGoodsLeftOther" placeholder="Sebutkan barang yang tertinggal">
                 </div>
             </section>
 
@@ -372,12 +458,36 @@
         <div class="section-title">📜 DATA LOG RIWAYAT SELESAI HARI INI</div>
         <div class="list-box" id="listRiwayat"><div class="empty">Belum ada riwayat tugas diselesaikan.</div></div>
     </div>
+    <div id="pageMilkrun" class="tab-content">
+        <div class="section-title">📊 REKAP DATA MILKRUN</div>
+        <div class="milkrun-recap-toolbar">
+            <label for="milkrunRecapDate">Tanggal data
+                <input type="date" id="milkrunRecapDate">
+            </label>
+            <button type="button" class="milkrun-recap-refresh" id="btnMilkrunRecapRefresh">MUAT DATA</button>
+        </div>
+        <p class="milkrun-recap-status" id="milkrunRecapStatus" role="status" aria-live="polite"></p>
+        <div class="milkrun-recap-table-wrap">
+            <table class="milkrun-recap-table">
+                <thead>
+                    <tr>
+                        <th>Waktu</th><th>Shift</th><th>Ritase</th><th>Jenis</th>
+                        <th>Driver</th><th>Plat</th><th>Semua isian</th><th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="milkrunRecapRows">
+                    <tr><td class="milkrun-recap-empty" colspan="8">Pilih tanggal lalu muat data.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 
 </div>
 
 <div class="nav-bottom">
     <button class="nav-btn active" id="btnTabTugas" onclick="bukaTab('tugas')">📋 Tugas Aktif</button>
     <button class="nav-btn" id="btnTabRiwayat" onclick="bukaTab('riwayat')">📜 Riwayat Kerja</button>
+    <button class="nav-btn" id="btnTabMilkrun" onclick="bukaTab('milkrun')">📊 Rekap Milkrun</button>
 </div>
 
 <script>
@@ -386,6 +496,52 @@
     let milkrunFocusReturnTarget = null;
     let isMilkrunSubmitting = false;
     let isMilkrunSaved = false;
+    let milkrunEditingEventId = null;
+    let milkrunRecapRequestId = 0;
+    let milkrunRecapEvents = [];
+
+    const MILKRUN_RECAP_FIELDS = {
+        CHECK_IN: {
+            quantities: [
+                {key: 'unloadingPackSmall', label: 'Unloading Pack kecil'},
+                {key: 'unloadingFgSmall', label: 'Unloading FG kecil'},
+                {key: 'bulkSemiFgSmall', label: 'Bulk/semi-FG kecil'},
+                {key: 'unloadingPackLarge', label: 'Unloading Pack besar'},
+                {key: 'unloadingFgLarge', label: 'Unloading FG besar'},
+                {key: 'unloadingEmptyPallet', label: 'Unloading Pallet kosong'},
+                {key: 'bulkSemiFgIbcPallet', label: 'Bulk/semi-FG IBC/pallet'}
+            ],
+            answers: [
+                {key: 'linkSubmissionTiming', label: 'Pengisian link tepat waktu'},
+                {key: 'vehicleArrivalTiming', label: 'Kedatangan mobil'}
+            ]
+        },
+        CHECK_OUT: {
+            quantities: [
+                {key: 'loadingPackEmptySmall', label: 'Loading Pack kosong kecil'},
+                {key: 'loadingFgSmallNdcJ6', label: 'Loading FG kecil • NDC J6'},
+                {key: 'loadingFgSmallNdcJ3', label: 'Loading FG kecil • NDC J3'},
+                {key: 'bulkEmptySmall', label: 'Bulk kosong kecil'},
+                {key: 'loadingPackEmptyLarge', label: 'Loading Pack kosong besar'},
+                {key: 'loadingFgLargeNdcJ6', label: 'Loading FG besar • NDC J6'},
+                {key: 'loadingFgLargeNdcJ3', label: 'Loading FG besar • NDC J3'},
+                {key: 'loadingFgPalletNdcJ6', label: 'Loading FG pallet • NDC J6'},
+                {key: 'loadingFgPalletNdcJ3', label: 'Loading FG pallet • NDC J3'},
+                {key: 'bulkEmptyLargeIbc', label: 'Bulk kosong besar/IBC'},
+                {key: 'remainingPackaging', label: 'Sisa Packaging'},
+                {key: 'remainingBb', label: 'Sisa BB'},
+                {key: 'remainingFgSmall', label: 'Sisa FG troli kecil'},
+                {key: 'remainingFgLargePallet', label: 'Sisa FG pallet + troli besar'},
+                {key: 'remainingFg', label: 'Sisa FG lama (belum dipisah)', legacy: true}
+            ],
+            answers: [
+                {key: 'vehicleArrivalTiming', label: 'Mobil datang tepat waktu'},
+                {key: 'vehicleDepartureTiming', label: 'Mobil berangkat tepat waktu'},
+                {key: 'routeOrder', label: 'Urutan tempat sesuai'},
+                {key: 'remainingGoods', label: 'Barang tertinggal'}
+            ]
+        }
+    };
 
     const milkrunRitaseSchedule = [
         {rit: 1, time: '07:00 - 08:05', shift: 'SHIFT 1'},
@@ -503,37 +659,309 @@
         return {quantities, answers};
     }
 
+    function getMilkrunEventFormData(event) {
+        return event && event.data && event.data.googleForm && typeof event.data.googleForm === 'object'
+            ? event.data.googleForm
+            : null;
+    }
+
+    function getLocalWorkDate() {
+        const parts = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Asia/Jakarta',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+        }).formatToParts(new Date());
+        const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+        return `${values.year}-${values.month}-${values.day}`;
+    }
+
+    function appendMilkrunDetailRow(tableBody, label, value) {
+        const row = document.createElement('tr');
+        const labelCell = document.createElement('td');
+        labelCell.textContent = label;
+        const valueCell = document.createElement('td');
+        valueCell.textContent = value === null || value === undefined || value === '' ? '—' : String(value);
+        row.append(labelCell, valueCell);
+        tableBody.appendChild(row);
+    }
+
+    function renderMilkrunRecapDetails(event) {
+        const details = document.createElement('details');
+        details.className = 'milkrun-recap-details';
+        const summary = document.createElement('summary');
+        summary.textContent = 'Lihat semua isian';
+        details.appendChild(summary);
+
+        const formData = getMilkrunEventFormData(event);
+        if (!formData) {
+            const message = document.createElement('span');
+            message.textContent = 'Detail form tidak tersedia untuk record lama.';
+            details.appendChild(message);
+            return details;
+        }
+
+        const table = document.createElement('table');
+        const body = document.createElement('tbody');
+        const quantities = formData.quantities || {};
+        const fields = MILKRUN_RECAP_FIELDS[event.event_type];
+        const legacyLoadingKeys = ['loadingFgSmall', 'loadingFgLarge', 'loadingFgPallet'];
+        const hasLegacyLoading = event.event_type === 'CHECK_OUT'
+            && legacyLoadingKeys.some(key => Object.prototype.hasOwnProperty.call(quantities, key))
+            && !Object.keys(quantities).some(key => /NdcJ[36]$/.test(key));
+        const hasLegacyRemainingFg = event.event_type === 'CHECK_OUT'
+            && Object.prototype.hasOwnProperty.call(quantities, 'remainingFg')
+            && !Object.prototype.hasOwnProperty.call(quantities, 'remainingFgSmall')
+            && !Object.prototype.hasOwnProperty.call(quantities, 'remainingFgLargePallet');
+
+        fields.quantities.forEach(field => {
+            const legacyPalletAlias = field.key === 'unloadingEmptyPallet' ? quantities.unloadingFgPallet : undefined;
+            if (field.legacy && !Object.prototype.hasOwnProperty.call(quantities, field.key)) return;
+            if (hasLegacyRemainingFg && ['remainingFgSmall', 'remainingFgLargePallet'].includes(field.key)) return;
+            if (hasLegacyLoading && /loadingFg.*NdcJ[36]$/.test(field.key)) return;
+            appendMilkrunDetailRow(body, field.label, quantities[field.key] ?? legacyPalletAlias);
+        });
+        if (hasLegacyLoading) {
+            legacyLoadingKeys.forEach(key => {
+                const label = key === 'loadingFgSmall'
+                    ? 'Loading FG kecil (NDC belum dicatat)'
+                    : key === 'loadingFgLarge'
+                        ? 'Loading FG besar (NDC belum dicatat)'
+                        : 'Loading FG pallet (NDC belum dicatat)';
+                appendMilkrunDetailRow(body, label, quantities[key]);
+            });
+        }
+
+        const answers = formData.answers || {};
+        fields.answers.forEach(field => {
+            const answer = answers[field.key];
+            const value = answer && answer.choice === 'OTHER'
+                ? `Yang lain: ${answer.otherText || 'keterangan kosong'}`
+                : answer && answer.choice;
+            appendMilkrunDetailRow(body, field.label, value);
+        });
+
+        table.appendChild(body);
+        details.appendChild(table);
+        return details;
+    }
+
+    function renderMilkrunRecap(events, workDate) {
+        const rows = document.getElementById('milkrunRecapRows');
+        rows.replaceChildren();
+        const activeEvents = events.filter(event => !event.status || event.status === 'ACTIVE');
+        milkrunRecapEvents = activeEvents;
+        if (activeEvents.length === 0) {
+            const row = document.createElement('tr');
+            const cell = document.createElement('td');
+            cell.className = 'milkrun-recap-empty';
+            cell.colSpan = 8;
+            cell.textContent = 'Belum ada data Milkrun pada tanggal ini.';
+            row.appendChild(cell);
+            rows.appendChild(row);
+            return 0;
+        }
+
+        activeEvents.forEach(event => {
+            const row = document.createElement('tr');
+            const recordedAt = event.recorded_at ? new Date(event.recorded_at) : null;
+            const values = [
+                recordedAt && !Number.isNaN(recordedAt.getTime())
+                    ? recordedAt.toLocaleTimeString('id-ID', {hour: '2-digit', minute: '2-digit'})
+                    : '—',
+                event.shift || '—',
+                event.ritase || '—',
+                event.event_type === 'CHECK_IN' ? 'CHECK-IN' : 'CHECK-OUT',
+                event.driver || '—',
+                event.plat_nomor || '—'
+            ];
+            values.forEach((value, index) => {
+                const cell = document.createElement('td');
+                cell.textContent = value;
+                if (index === 3) cell.className = `milkrun-recap-type ${event.event_type === 'CHECK_IN' ? 'check-in' : 'check-out'}`;
+                row.appendChild(cell);
+            });
+
+            const detailCell = document.createElement('td');
+            detailCell.appendChild(renderMilkrunRecapDetails(event));
+            row.appendChild(detailCell);
+
+            const actionCell = document.createElement('td');
+            if (event.work_date === getLocalWorkDate() && workDate === getLocalWorkDate()) {
+                const editButton = document.createElement('button');
+                editButton.type = 'button';
+                editButton.className = 'milkrun-edit-button';
+                editButton.textContent = 'EDIT';
+                editButton.addEventListener('click', () => bukaFormMilkrun(
+                    event.event_type === 'CHECK_IN' ? 'in' : 'out',
+                    event
+                ));
+                actionCell.appendChild(editButton);
+            } else {
+                actionCell.textContent = 'Riwayat';
+            }
+            row.appendChild(actionCell);
+            rows.appendChild(row);
+        });
+        return activeEvents.length;
+    }
+
+    function setMilkrunRecapPlaceholder(message) {
+        const row = document.createElement('tr');
+        const cell = document.createElement('td');
+        cell.className = 'milkrun-recap-empty';
+        cell.colSpan = 8;
+        cell.textContent = message;
+        row.appendChild(cell);
+        document.getElementById('milkrunRecapRows').replaceChildren(row);
+    }
+
+    async function loadMilkrunRecap() {
+        const dateInput = document.getElementById('milkrunRecapDate');
+        const status = document.getElementById('milkrunRecapStatus');
+        const refreshButton = document.getElementById('btnMilkrunRecapRefresh');
+        const workDate = dateInput.value;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(workDate)) {
+            status.textContent = 'Pilih tanggal yang valid.';
+            status.className = 'milkrun-recap-status error';
+            return;
+        }
+
+        const requestId = ++milkrunRecapRequestId;
+        refreshButton.disabled = true;
+        refreshButton.textContent = 'MEMUAT...';
+        status.textContent = 'Memuat data Milkrun...';
+        status.className = 'milkrun-recap-status';
+        setMilkrunRecapPlaceholder('Memuat data...');
+
+        try {
+            const response = await fetch(`${API_BASE}/api/milkrun/events?date=${encodeURIComponent(workDate)}`);
+            let result;
+            try {
+                result = await response.json();
+            } catch (_) {
+                throw new Error('Respons data Milkrun tidak dapat dibaca.');
+            }
+            if (!response.ok || !result || !result.success || !Array.isArray(result.data)) {
+                throw new Error((result && result.message) || `Data Milkrun gagal dimuat (HTTP ${response.status}).`);
+            }
+            if (requestId !== milkrunRecapRequestId) return;
+            const recordCount = renderMilkrunRecap(result.data, workDate);
+            status.textContent = `${recordCount} data untuk ${workDate}.`;
+        } catch (error) {
+            if (requestId !== milkrunRecapRequestId) return;
+            status.textContent = error instanceof Error ? error.message : 'Data Milkrun gagal dimuat.';
+            status.className = 'milkrun-recap-status error';
+            setMilkrunRecapPlaceholder('Data belum berhasil dimuat.');
+            console.error('Gagal memuat rekap Milkrun:', error);
+        } finally {
+            if (requestId === milkrunRecapRequestId) {
+                refreshButton.disabled = false;
+                refreshButton.textContent = 'MUAT DATA';
+            }
+        }
+    }
+
     function getMilkrunSelectValue(selectId) {
         const select = document.getElementById(selectId);
         if (select.value !== 'OTHER') return select.value;
         return document.getElementById(select.dataset.otherInput).value.trim();
     }
 
+    function setMilkrunSelectValue(select, value) {
+        const otherInput = document.getElementById(select.dataset.otherInput);
+        const optionExists = Array.from(select.options).some(option => option.value === value);
+        if (optionExists) {
+            select.value = value;
+            otherInput.value = '';
+        } else if (value) {
+            select.value = 'OTHER';
+            otherInput.value = value;
+        }
+        syncMilkrunOtherResponse(select);
+    }
+
     // Form check-in/check-out kendaraan milkrun
-    function bukaFormMilkrun(tipe) {
+    function bukaFormMilkrun(tipe, eventToEdit = null) {
         milkrunFocusReturnTarget = document.querySelector('.header .menu-toggle-btn') || document.activeElement;
         tutupSidebar();
         const form = document.getElementById('milkrunForm');
         form.reset();
         isMilkrunSubmitting = false;
         isMilkrunSaved = false;
+        milkrunEditingEventId = eventToEdit ? eventToEdit.id : null;
 
         document.getElementById('formType').value = tipe;
         document.getElementById('modalMilkrun').classList.add('show');
+        const legacyNotice = document.getElementById('milkrunEditLegacyNotice');
+        legacyNotice.hidden = true;
+        legacyNotice.textContent = '';
 
         const isCheckIn = tipe === 'in';
         const submitButton = document.getElementById('btnSubmitForm');
-        document.getElementById('formTitle').textContent = isCheckIn ? 'CHECK-IN MOBIL' : 'CHECK-OUT MOBIL';
+        document.getElementById('formTitle').textContent = eventToEdit
+            ? `EDIT ${isCheckIn ? 'CHECK-IN' : 'CHECK-OUT'} MOBIL`
+            : isCheckIn ? 'CHECK-IN MOBIL' : 'CHECK-OUT MOBIL';
         document.getElementById('formTitle').style.color = isCheckIn ? '#38bdf8' : '#10b981';
         document.getElementById('formDescription').textContent = isCheckIn
             ? 'Catat kedatangan kendaraan dan jumlah kategori troli/barang yang diturunkan.'
             : 'Catat kendaraan yang selesai dan jumlah kategori troli/barang yang dinaikkan.';
         document.getElementById('formHelper').textContent = isCheckIn
             ? 'Pastikan ritase, nama driver, dan plat nomor sudah sesuai sebelum menyimpan.'
-            : 'Check-out hanya dapat dilakukan setelah check-in. Isi jumlah sisa Packaging, BB, dan FG; pilih 0 bila tidak ada.';
+            : 'Check-out hanya dapat dilakukan setelah check-in. Isi sisa Packaging, BB, FG troli kecil, dan FG pallet/troli besar; pilih 0 bila tidak ada.';
         setMilkrunFormMode(isCheckIn);
+        if (eventToEdit) {
+            const eventFormData = getMilkrunEventFormData(eventToEdit) || {};
+            const quantities = eventFormData.quantities || {};
+            const answers = eventFormData.answers || {};
+            formRitaseSelect.value = eventToEdit.ritase || '';
+            setMilkrunSelectValue(document.getElementById('formDriver'), eventToEdit.driver || '');
+            setMilkrunSelectValue(document.getElementById('formPlat'), eventToEdit.plat_nomor || '');
+
+            const activeGroup = document.getElementById(isCheckIn ? 'groupTroliIn' : 'groupTroliOut');
+            activeGroup.querySelectorAll('[data-milkrun-quantity]').forEach(select => {
+                let value = quantities[select.dataset.milkrunQuantity];
+                if (value === undefined && select.dataset.milkrunQuantity === 'unloadingEmptyPallet') {
+                    value = quantities.unloadingFgPallet;
+                }
+                if (value !== undefined && value !== null) select.value = String(value);
+            });
+            const activeAnswers = document.getElementById(isCheckIn ? 'groupAnswersIn' : 'groupAnswersOut');
+            activeAnswers.querySelectorAll('[data-milkrun-answer]').forEach(select => {
+                const answer = answers[select.dataset.milkrunAnswer];
+                if (!answer) return;
+                select.value = answer.choice || '';
+                if (answer.choice === 'OTHER') {
+                    document.getElementById(select.dataset.otherInput).value = answer.otherText || '';
+                }
+                syncMilkrunOtherResponse(select);
+            });
+
+            const legacyFgKeys = ['loadingFgSmall', 'loadingFgLarge', 'loadingFgPallet'];
+            const hasLegacyLoading = !isCheckIn
+                && legacyFgKeys.some(key => Object.prototype.hasOwnProperty.call(quantities, key))
+                && !Object.keys(quantities).some(key => /NdcJ[36]$/.test(key));
+            const hasLegacyRemainingFg = !isCheckIn
+                && Object.prototype.hasOwnProperty.call(quantities, 'remainingFg')
+                && !Object.prototype.hasOwnProperty.call(quantities, 'remainingFgSmall')
+                && !Object.prototype.hasOwnProperty.call(quantities, 'remainingFgLargePallet');
+            const legacyMessages = [];
+            if (hasLegacyLoading) {
+                legacyMessages.push(`Data lama sebelum pemisahan NDC — FG kecil: ${quantities.loadingFgSmall ?? '—'}, besar: ${quantities.loadingFgLarge ?? '—'}, pallet: ${quantities.loadingFgPallet ?? '—'}. Masukkan ulang jumlah sesuai tujuan NDC J6 dan NDC J3.`);
+            }
+            if (hasLegacyRemainingFg) {
+                legacyMessages.push(`Data lama Sisa FG masih gabungan (${quantities.remainingFg ?? '—'}). Masukkan ulang jumlah untuk troli kecil dan gabungan pallet/troli besar.`);
+            }
+            if (legacyMessages.length) {
+                legacyNotice.hidden = false;
+                legacyNotice.textContent = legacyMessages.join(' ');
+            }
+            updateMilkrunRitaseInfo();
+        }
         submitButton.className = `btn-submit-form ${isCheckIn ? 'btn-blue' : 'btn-green'}`;
-        submitButton.textContent = isCheckIn ? 'SIMPAN DATA CHECK-IN' : 'SIMPAN DATA CHECK-OUT';
+        submitButton.textContent = eventToEdit
+            ? 'SIMPAN PERUBAHAN'
+            : isCheckIn ? 'SIMPAN DATA CHECK-IN' : 'SIMPAN DATA CHECK-OUT';
         submitButton.disabled = false;
         document.getElementById('btnCloseMilkrun').disabled = false;
         document.getElementById('formFeedback').className = 'form-feedback';
@@ -545,6 +973,10 @@
     function tutupFormMilkrun() {
         if (isMilkrunSubmitting) return;
         document.getElementById('modalMilkrun').classList.remove('show');
+        milkrunEditingEventId = null;
+        const legacyNotice = document.getElementById('milkrunEditLegacyNotice');
+        legacyNotice.hidden = true;
+        legacyNotice.textContent = '';
         const form = document.getElementById('milkrunForm');
         form.reset();
         form.querySelectorAll('input, select').forEach(field => { field.disabled = false; });
@@ -586,11 +1018,7 @@
             }
         })();
         const now = new Date();
-        const workDate = [
-            now.getFullYear(),
-            String(now.getMonth() + 1).padStart(2, '0'),
-            String(now.getDate()).padStart(2, '0')
-        ].join('-');
+        const workDate = getLocalWorkDate();
         const payload = {
             ritase,
             driver,
@@ -604,7 +1032,9 @@
 
         const submitButton = document.getElementById('btnSubmitForm');
         const closeButton = document.getElementById('btnCloseMilkrun');
-        const submitLabel = tipe === 'in' ? 'SIMPAN DATA CHECK-IN' : 'SIMPAN DATA CHECK-OUT';
+        const submitLabel = milkrunEditingEventId
+            ? 'SIMPAN PERUBAHAN'
+            : tipe === 'in' ? 'SIMPAN DATA CHECK-IN' : 'SIMPAN DATA CHECK-OUT';
         isMilkrunSubmitting = true;
         submitButton.disabled = true;
         closeButton.disabled = true;
@@ -612,10 +1042,13 @@
         setMilkrunFeedback('Sedang menyimpan data kendaraan...', 'pending');
 
         try {
+            const isEditing = Boolean(milkrunEditingEventId);
             const response = await fetch(
-                `${API_BASE}/api/milkrun/${tipe === 'in' ? 'check-in' : 'check-out'}`,
+                isEditing
+                    ? `${API_BASE}/api/milkrun/events/${encodeURIComponent(milkrunEditingEventId)}`
+                    : `${API_BASE}/api/milkrun/${tipe === 'in' ? 'check-in' : 'check-out'}`,
                 {
-                    method: 'POST',
+                    method: isEditing ? 'PATCH' : 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
                 }
@@ -631,8 +1064,14 @@
             }
 
             isMilkrunSaved = true;
-            setMilkrunFeedback(`${tipe === 'in' ? 'Check-in' : 'Check-out'} berhasil disimpan untuk ${ritase}.`, 'success');
-            submitButton.textContent = 'DATA TERSIMPAN';
+            setMilkrunFeedback(
+                result.warning || (isEditing
+                    ? `Perubahan ${tipe === 'in' ? 'check-in' : 'check-out'} ${ritase} berhasil disimpan.`
+                    : `${tipe === 'in' ? 'Check-in' : 'Check-out'} berhasil disimpan untuk ${ritase}.`),
+                result.warning ? 'pending' : 'success'
+            );
+            submitButton.textContent = isEditing ? 'PERUBAHAN TERSIMPAN' : 'DATA TERSIMPAN';
+            if (isEditing) void loadMilkrunRecap();
             document.getElementById('milkrunForm').querySelectorAll('input:not([type="hidden"]), select').forEach(field => {
                 field.disabled = true;
             });
@@ -688,7 +1127,8 @@ function toggleTheme() {
     function bukaTab(target) {
         const tabs = {
             tugas: ['pageTugas', 'btnTabTugas'],
-            riwayat: ['pageRiwayat', 'btnTabRiwayat']
+            riwayat: ['pageRiwayat', 'btnTabRiwayat'],
+            milkrun: ['pageMilkrun', 'btnTabMilkrun']
         };
         if (!tabs[target]) return;
         Object.entries(tabs).forEach(([name, [pageId, buttonId]]) => {
@@ -699,7 +1139,12 @@ function toggleTheme() {
             if (active) button.setAttribute('aria-current', 'page');
             else button.removeAttribute('aria-current');
         });
+        if (target === 'milkrun') void loadMilkrunRecap();
     }
+
+    document.getElementById('milkrunRecapDate').value = getLocalWorkDate();
+    document.getElementById('milkrunRecapDate').addEventListener('change', () => void loadMilkrunRecap());
+    document.getElementById('btnMilkrunRecapRefresh').addEventListener('click', () => void loadMilkrunRecap());
 
     function unlockAudio() {
         if (!audioUnlocked) {
@@ -732,6 +1177,9 @@ function toggleTheme() {
 
     const API_BASE = TAB_KFG_API_BASE;
     const socket = io(API_BASE);
+    socket.on('MILKRUN_EVENT_UPDATE', () => {
+        if (document.getElementById('pageMilkrun').classList.contains('active')) void loadMilkrunRecap();
+    });
 
     window.tutupPopupManual = function() { 
         document.getElementById('popupOverlay').classList.remove('show'); 
