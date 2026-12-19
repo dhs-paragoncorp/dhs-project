@@ -447,6 +447,24 @@
             border-left: 4px solid #0ea5e9;
             color: #0369a1;
         }
+        .history-table tbody td.schedule-break-highlight,
+        .history-table tbody tr.ritase-row-active td.schedule-break-highlight {
+            background: #fef08a !important;
+            color: #713f12;
+            box-shadow: inset 0 0 0 2px #facc15;
+        }
+        .schedule-break-note {
+            display: block;
+            margin-top: 4px;
+            padding: 3px 4px;
+            border-radius: 5px;
+            background: #fef08a;
+            color: #713f12;
+            font-size: 9px;
+            font-weight: 900;
+            line-height: 1.25;
+            text-transform: uppercase;
+        }
         .history-table tbody tr { height: 54px; }
         .schedule-legend {
             display: flex;
@@ -494,11 +512,54 @@
             border-color: #7dd3fc;
             box-shadow: 0 0 18px rgba(14, 165, 233, 0.3);
         }
+        .milkrun-board-inner { gap: 12px; min-height: 0; }
+        .milkrun-board-heading { display: flex; align-items: center; gap: 12px; }
+        .milkrun-board-heading h2 { margin: 0 auto 0 0; color: #e0f2fe; font-size: 16px; }
+        .milkrun-shift-controls { display: flex; align-items: center; gap: 8px; }
+        .milkrun-board-date { color: #cbd5e1; font-size: 11px; font-weight: 700; }
+        .milkrun-refresh { padding: 8px 13px; border: 1px solid rgba(56,189,248,.6); border-radius: 10px; background: linear-gradient(135deg,rgba(14,165,233,.24),rgba(37,99,235,.16)); color: #bae6fd; font-size: 10px; font-weight: 900; cursor: pointer; }
+        .milkrun-refresh:disabled { opacity: .6; cursor: wait; }
+        .milkrun-monitor-grid { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
+        .milkrun-monitor-panel { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 13px; border: 1px solid rgba(56,189,248,.32); border-radius: 16px; background: linear-gradient(135deg,rgba(17,45,72,.92),rgba(15,23,42,.88)); box-shadow: inset 0 1px 0 rgba(255,255,255,.05),0 8px 22px rgba(0,0,0,.2); }
+        .milkrun-monitor-panel { flex: 1; }
+        .milkrun-monitor-panel h3 { margin: 0 0 10px; color: #e0f2fe; font-size: 14px; font-weight: 900; letter-spacing: .8px; text-transform: uppercase; }
+        .milkrun-monitor-panel.unloading-panel { border-color: rgba(56,189,248,.5); background: linear-gradient(135deg,rgba(14,116,144,.2),rgba(15,23,42,.88)); }
+        .milkrun-monitor-panel.loading-panel { border-color: rgba(52,211,153,.48); background: linear-gradient(135deg,rgba(6,95,70,.2),rgba(15,23,42,.88)); }
+        .milkrun-summary-wrap { flex: 1; min-width: 0; min-height: 0; overflow: auto; border: 1px solid rgba(148,163,184,.14); border-radius: 10px; background: rgba(2,6,23,.32); }
+        .milkrun-summary-table { width: 100%; min-width: 820px; border-collapse: collapse; color: #0f172a; text-align: center; table-layout: fixed; border-radius: 12px; overflow: hidden; font-size: 13px; }
+        .milkrun-summary-table caption { padding: 7px 0; color: #cbd5e1; font-size: 12px; font-weight: 800; }
+        .milkrun-summary-table th { padding: 10px 7px; border: 1px solid #176276; background: linear-gradient(135deg,#0f5968,#124554); color: #fff; font-size: 12px; font-weight: 900; letter-spacing: .4px; white-space: nowrap; }
+        .milkrun-summary-table td { padding: 10px 7px; border: 1px solid #cbd5e1; color: #0f172a; white-space: nowrap; }
+        .milkrun-summary-table tbody tr:nth-child(odd) td { background: #fff; }
+        .milkrun-summary-table tbody tr:nth-child(even) td { background: #dbeafe; }
+        .milkrun-summary-table tbody tr:hover td { background: #bfdbfe; }
+        .milkrun-summary-table .milkrun-shift-total td { background: #ccfbf1 !important; color: #0f172a; font-weight: 900; }
+        .milkrun-activity-details { flex: 0 0 auto; border: 1px solid rgba(148,163,184,.28); border-radius: 10px; background: rgba(15,23,42,.7); }
+        .milkrun-activity-details > summary { padding: 9px 12px; color: #e2e8f0; font-size: 10px; font-weight: 900; cursor: pointer; }
+        .milkrun-record-list { display: grid; align-content: start; gap: 6px; max-height: 155px; overflow-y: auto; padding: 0 8px 8px; }
+        .milkrun-record { border: 1px solid rgba(148,163,184,.18); border-radius: 9px; background: rgba(148,163,184,.05); }
+        .milkrun-record summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px; cursor: pointer; list-style: none; }
+        .milkrun-record summary::-webkit-details-marker { display: none; }
+        .milkrun-record-main { display: grid; gap: 3px; min-width: 0; }
+        .milkrun-record-title { color: #f8fafc; font-size: 9px; font-weight: 900; }
+        .milkrun-record-subtitle { overflow: hidden; color: var(--text-sub); font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
+        .milkrun-record-status { flex: 0 0 auto; padding: 4px 6px; border-radius: 99px; background: rgba(251,191,36,.12); color: #fcd34d; font-size: 7px; font-weight: 900; text-transform: uppercase; }
+        .milkrun-record-status.complete { background: rgba(52,211,153,.12); color: #6ee7b7; }
+        .milkrun-record-body { display: grid; gap: 8px; padding: 0 8px 8px; }
+        .milkrun-event-detail { padding-top: 7px; border-top: 1px solid rgba(148,163,184,.14); }
+        .milkrun-event-detail h4 { margin: 0 0 5px; color: #cbd5e1; font-size: 8px; font-weight: 900; }
+        .milkrun-detail-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px 8px; }
+        .milkrun-detail-item { display: flex; justify-content: space-between; gap: 6px; color: var(--text-sub); font-size: 7px; }
+        .milkrun-detail-item strong { color: #e2e8f0; font-size: 7px; text-align: right; overflow-wrap: anywhere; }
+        .milkrun-monitor-message { padding: 10px 12px; color: #cbd5e1; font-size: 11px; text-align: center; }
+        .milkrun-monitor-message.error { display: flex; align-items: center; gap: 9px; padding: 10px 14px; border: 1px solid rgba(251,191,36,.3); border-radius: 11px; background: linear-gradient(100deg,rgba(120,53,15,.34),rgba(15,23,42,.82)); color: #fde68a; font-size: 11px; font-weight: 700; text-align: left; }
+        .milkrun-monitor-message.error::before { content: "ℹ"; display: grid; flex: 0 0 22px; width: 22px; height: 22px; place-items: center; border-radius: 50%; background: rgba(251,191,36,.18); color: #fcd34d; font-size: 14px; font-weight: 900; }
         @media (max-width: 900px) {
             .ritase-layout { grid-template-columns: 1fr; }
             .ritase-live-card { display: grid; grid-template-columns: auto 1fr; align-items: center; }
             .ritase-progress-track, .ritase-progress-labels { grid-column: 1 / -1; }
             .header { flex-wrap: wrap; }
+            .milkrun-monitor-panel { min-height: 220px; }
         }
         @media (max-width: 700px) {
             body { padding-bottom: 110px; }
@@ -511,12 +572,14 @@
             .ritase-progress-fill::after { display: none; }
         }
 
-        /* DOTS 3 BUAH */
+        /* DOTS SLIDER */
         .dots { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 100; }
         .dot { width: 10px; height: 10px; background: rgba(148,163,184,0.35); border-radius: 50%; cursor: pointer; transition: background 0.2s ease; }
         .dot.active { background: #38bdf8; box-shadow: 0 0 12px rgba(56,189,248,0.8); }
 
         body.board-2-active .stats-two-rows { display: none !important; }
+        body.board-4-active .fg-achievement-card,
+        body.board-4-active .stats-two-rows { display: none !important; }
 
         /* POPUP */
         .overlay-popup { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(2, 6, 23, 0.85); backdrop-filter: blur(25px); z-index: 999; display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: 0.3s; }
@@ -539,6 +602,7 @@
         .factory-footer .footer-status.is-offline .pulse-dot { background: #ef4444; animation: none; }
         @keyframes pulse { 70% { opacity: 0.4; transform: scale(0.8); } }
     </style>
+    <link rel="stylesheet" href="dhs-premium.css">
 </head>
 <body>
 
@@ -739,7 +803,7 @@
                     <tbody style="color: white;"></tbody>
                 </table>
                 
-                <!-- KETERANGAN LEBIH CEPAT & LAMBAT (CENTERED) -->
+                <!-- Keterangan selisih waktu dan jadwal istirahat -->
                 <div class="schedule-legend">
                     <div class="schedule-legend-item">
                         <span class="schedule-legend-swatch" style="color:#16a34a; background:#16a34a;"></span>
@@ -748,6 +812,10 @@
                     <div class="schedule-legend-item">
                         <span class="schedule-legend-swatch" style="color:#dc2626; background:#dc2626;"></span>
                         <span>Lebih Lambat</span>
+                    </div>
+                    <div class="schedule-legend-item">
+                        <span class="schedule-legend-swatch" style="color:#facc15; background:#facc15;"></span>
+                        <span>Waktu istirahat</span>
                     </div>
                 </div>
 
@@ -792,13 +860,52 @@
                 </div>
             </div>
         </div>
+
+        <!-- BOARD 4: MILKRUN CHECK-IN/CHECK-OUT -->
+        <div class="board" id="board4">
+            <div class="board-inner milkrun-board-inner">
+                <div class="milkrun-board-heading">
+                    <h2>🚛 BOARD 4: MONITORING MILKRUN</h2>
+                    <div class="milkrun-shift-controls" role="group" aria-label="Pilih shift monitoring">
+                        <button class="shift-toggle" data-shift="1" onclick="window.updateShift(1)">☀️ SHIFT 1</button>
+                        <button class="shift-toggle" data-shift="2" onclick="window.updateShift(2)">🌙 SHIFT 2</button>
+                        <button class="shift-toggle" data-shift="3" onclick="window.updateShift(3)">🌑 SHIFT 3</button>
+                    </div>
+                    <span class="milkrun-board-date" id="milkrunMonitorDate"></span>
+                    <button type="button" class="milkrun-refresh" id="btnMilkrunRefresh">MUAT ULANG</button>
+                </div>
+
+                <div id="milkrunMonitorStatus" class="milkrun-monitor-message" role="status" aria-live="polite" hidden></div>
+                <div class="milkrun-monitor-grid">
+                    <section class="milkrun-monitor-panel unloading-panel">
+                        <h3>Unloading • Check-In</h3>
+                        <div id="milkrunUnloadingSummary" class="milkrun-summary-wrap">
+                            <div class="milkrun-monitor-message">Memuat resume unloading...</div>
+                        </div>
+                    </section>
+                    <section class="milkrun-monitor-panel loading-panel">
+                        <h3>Loading • Check-Out</h3>
+                        <div id="milkrunLoadingSummary" class="milkrun-summary-wrap">
+                            <div class="milkrun-monitor-message">Memuat resume loading...</div>
+                        </div>
+                    </section>
+                </div>
+                <details class="milkrun-activity-details">
+                    <summary>Detail aktivitas per kendaraan</summary>
+                    <div id="milkrunRecordList" class="milkrun-record-list" aria-live="polite">
+                        <div class="milkrun-monitor-message">Memuat data milkrun...</div>
+                    </div>
+                </details>
+            </div>
+        </div>
     </div>
 
-    <!-- DOTS 3 BUAH (UNTUK BOARD 1, 2, DAN 3) -->
+    <!-- DOTS UNTUK BOARD 1-4 -->
     <div class="dots" id="sliderDots">
         <div class="dot active" data-index="0"></div>
         <div class="dot" data-index="1"></div>
         <div class="dot" data-index="2"></div>
+        <div class="dot" data-index="3"></div>
     </div>
 </div>
 
@@ -857,6 +964,409 @@
     function registerSocketHandler(eventName, handler) {
         if (socket) socket.on(eventName, handler);
     }
+
+    const MILKRUN_QUANTITY_LABELS = {
+        CHECK_IN: [
+            { key: 'unloadingPackSmall', label: 'Pack kecil' },
+            { key: 'unloadingFgSmall', label: 'FG kecil' },
+            { key: 'bulkSemiFgSmall', label: 'Bulk/semi-FG kecil' },
+            { key: 'unloadingPackLarge', label: 'Pack besar' },
+            { key: 'unloadingFgLarge', label: 'FG besar' },
+            { key: 'unloadingFgPallet', label: 'FG pallet' },
+            { key: 'bulkSemiFgIbcPallet', label: 'Bulk/semi-FG IBC/pallet' }
+        ],
+        CHECK_OUT: [
+            { key: 'loadingPackEmptySmall', label: 'Pack kosong kecil' },
+            { key: 'loadingFgSmall', label: 'FG kecil' },
+            { key: 'bulkEmptySmall', label: 'Bulk kosong kecil' },
+            { key: 'loadingPackEmptyLarge', label: 'Pack kosong besar' },
+            { key: 'loadingFgLarge', label: 'FG besar' },
+            { key: 'loadingFgPallet', label: 'FG pallet' },
+            { key: 'bulkEmptyLargeIbc', label: 'Bulk kosong besar/IBC' },
+            { key: 'remainingPackaging', label: 'Sisa Packaging' },
+            { key: 'remainingBb', label: 'Sisa BB' },
+            { key: 'remainingFg', label: 'Sisa FG' }
+        ]
+    };
+    const MILKRUN_SUMMARY_COLUMNS = {
+        CHECK_IN: [
+            { label: 'Packaging', fields: [{ key: 'unloadingPackLarge', label: 'Besar/pallet' }, { key: 'unloadingPackSmall', label: 'Kecil' }] },
+            { label: 'BB', fields: [{ key: 'bulkSemiFgSmall', label: 'Kecil' }, { key: 'bulkSemiFgIbcPallet', label: 'IBC/pallet' }] },
+            { label: 'FG', fields: [{ key: 'unloadingFgSmall', label: 'Kecil' }, { key: 'unloadingFgLarge', label: 'Besar' }, { key: 'unloadingFgPallet', label: 'Pallet' }] }
+        ],
+        CHECK_OUT: [
+            { label: 'Packaging', fields: [{ key: 'loadingPackEmptyLarge', label: 'Besar/pallet' }, { key: 'loadingPackEmptySmall', label: 'Kecil' }, { key: 'remainingPackaging', label: 'Sisa' }] },
+            { label: 'BB', fields: [{ key: 'bulkEmptySmall', label: 'Kecil' }, { key: 'bulkEmptyLargeIbc', label: 'IBC/pallet' }, { key: 'remainingBb', label: 'Sisa' }] },
+            { label: 'FG', fields: [{ key: 'loadingFgSmall', label: 'Kecil' }, { key: 'loadingFgLarge', label: 'Besar' }, { key: 'loadingFgPallet', label: 'Pallet' }, { key: 'remainingFg', label: 'Sisa' }] }
+        ]
+    };
+    const MILKRUN_ANSWER_LABELS = {
+        CHECK_IN: [
+            { key: 'linkSubmissionTiming', label: 'Pengisian link tepat waktu' },
+            { key: 'vehicleArrivalTiming', label: 'Kedatangan mobil' },
+            { key: 'remainingGoods', label: 'Barang tertinggal' }
+        ],
+        CHECK_OUT: [
+            { key: 'vehicleArrivalTiming', label: 'Mobil datang tepat waktu' },
+            { key: 'vehicleDepartureTiming', label: 'Mobil berangkat tepat waktu' },
+            { key: 'routeOrder', label: 'Urutan tempat sesuai' },
+            { key: 'remainingGoods', label: 'Barang tertinggal' }
+        ]
+    };
+    let milkrunMonitoringRequestId = 0;
+    let milkrunMonitoringLoaded = false;
+
+    function getMilkrunGoogleFormData(event) {
+        return event && event.data && event.data.googleForm ? event.data.googleForm : null;
+    }
+
+    function createMilkrunDetailItem(label, value) {
+        const item = document.createElement('div');
+        item.className = 'milkrun-detail-item';
+        const labelElement = document.createElement('span');
+        labelElement.textContent = label;
+        const valueElement = document.createElement('strong');
+        valueElement.textContent = value;
+        item.append(labelElement, valueElement);
+        return item;
+    }
+
+    function setMilkrunMonitorMessage(container, text, isError = false) {
+        const message = document.createElement('div');
+        message.className = `milkrun-monitor-message${isError ? ' error' : ''}`;
+        message.textContent = text;
+        container.replaceChildren(message);
+    }
+
+    function getLocalMilkrunWorkDate(date = new Date()) {
+        return [
+            date.getFullYear(),
+            String(date.getMonth() + 1).padStart(2, '0'),
+            String(date.getDate()).padStart(2, '0')
+        ].join('-');
+    }
+
+    function formatMilkrunEventTime(event) {
+        const recordedAt = event && event.recorded_at ? new Date(event.recorded_at) : null;
+        if (!recordedAt || Number.isNaN(recordedAt.getTime())) return '';
+        return recordedAt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function renderMilkrunEventDetails(container, title, event, eventType) {
+        const section = document.createElement('section');
+        section.className = 'milkrun-event-detail';
+        const heading = document.createElement('h4');
+        const time = formatMilkrunEventTime(event);
+        heading.textContent = time ? `${title} • ${time}` : title;
+        section.appendChild(heading);
+
+        const formData = getMilkrunGoogleFormData(event);
+        if (!formData) {
+            const message = document.createElement('div');
+            message.className = 'milkrun-monitor-message';
+            message.textContent = 'Detail input belum tersedia untuk data lama.';
+            section.appendChild(message);
+            container.appendChild(section);
+            return;
+        }
+
+        const quantityGrid = document.createElement('div');
+        quantityGrid.className = 'milkrun-detail-grid';
+        const quantities = formData.quantities || {};
+        MILKRUN_QUANTITY_LABELS[eventType].forEach(field => {
+            const rawValue = quantities[field.key];
+            const value = rawValue !== null && rawValue !== undefined && rawValue !== '' && Number.isFinite(Number(rawValue))
+                ? String(rawValue)
+                : '-';
+            quantityGrid.appendChild(createMilkrunDetailItem(field.label, value));
+        });
+        section.appendChild(quantityGrid);
+
+        const answerGrid = document.createElement('div');
+        answerGrid.className = 'milkrun-detail-grid';
+        const answers = formData.answers || {};
+        MILKRUN_ANSWER_LABELS[eventType].forEach(field => {
+            const answer = answers[field.key];
+            const choice = answer && typeof answer.choice === 'string' ? answer.choice : '';
+            const value = choice === 'OTHER'
+                ? `Yang lain: ${answer.otherText || 'Keterangan tidak diisi'}`
+                : choice || '-';
+            answerGrid.appendChild(createMilkrunDetailItem(field.label, value));
+        });
+        section.appendChild(answerGrid);
+        container.appendChild(section);
+    }
+
+    function groupMilkrunEvents(events) {
+        const groups = new Map();
+        events.forEach(event => {
+            const shift = String(event.shift || 'Shift tidak diketahui');
+            const ritase = String(event.ritase || 'Ritase tidak diketahui');
+            const plate = String(event.plat_nomor || 'Plat tidak diketahui').toUpperCase();
+            const key = [shift, ritase, plate].join('|');
+            if (!groups.has(key)) groups.set(key, { shift, ritase, plate, checkIn: null, checkOut: null });
+            const group = groups.get(key);
+            if (event.event_type === 'CHECK_IN') group.checkIn = event;
+            if (event.event_type === 'CHECK_OUT') group.checkOut = event;
+        });
+
+        return Array.from(groups.values()).sort((left, right) => {
+            const leftEvent = left.checkOut || left.checkIn;
+            const rightEvent = right.checkOut || right.checkIn;
+            const leftTime = Date.parse((leftEvent && leftEvent.recorded_at) || '');
+            const rightTime = Date.parse((rightEvent && rightEvent.recorded_at) || '');
+            return (Number.isNaN(rightTime) ? 0 : rightTime) - (Number.isNaN(leftTime) ? 0 : leftTime);
+        });
+    }
+
+    function renderMilkrunRecord(record) {
+        const details = document.createElement('details');
+        details.className = 'milkrun-record';
+        const summary = document.createElement('summary');
+        const main = document.createElement('span');
+        main.className = 'milkrun-record-main';
+        const title = document.createElement('span');
+        title.className = 'milkrun-record-title';
+        const shiftLabel = /^shift\b/i.test(String(record.shift)) ? record.shift : `Shift ${record.shift}`;
+        title.textContent = `${record.ritase} • ${shiftLabel}`;
+        const driver = (record.checkIn && record.checkIn.driver) || (record.checkOut && record.checkOut.driver) || 'Driver belum tercatat';
+        const latestEvent = record.checkOut || record.checkIn;
+        const latestTime = formatMilkrunEventTime(latestEvent);
+        const subtitle = document.createElement('span');
+        subtitle.className = 'milkrun-record-subtitle';
+        subtitle.textContent = `${record.plate} • ${driver}${latestTime ? ` • ${latestTime}` : ''}`;
+        main.append(title, subtitle);
+
+        const status = document.createElement('span');
+        status.className = 'milkrun-record-status';
+        if (record.checkIn && record.checkOut) {
+            status.classList.add('complete');
+            status.textContent = 'Lengkap';
+        } else if (record.checkIn) {
+            status.textContent = 'Menunggu keluar';
+        } else {
+            status.textContent = 'Belum masuk';
+        }
+        summary.append(main, status);
+        details.appendChild(summary);
+
+        const body = document.createElement('div');
+        body.className = 'milkrun-record-body';
+        if (record.checkIn) renderMilkrunEventDetails(body, 'Check-in / Unloading', record.checkIn, 'CHECK_IN');
+        if (record.checkOut) renderMilkrunEventDetails(body, 'Check-out / Loading', record.checkOut, 'CHECK_OUT');
+        details.appendChild(body);
+        return details;
+    }
+
+    function getMilkrunNumber(value) {
+        const match = String(value || '').match(/\d+/);
+        return match ? Number(match[0]) : null;
+    }
+
+    function renderMilkrunSummaryTable(container, events, eventType, selectedShift) {
+        const summaryGroups = MILKRUN_SUMMARY_COLUMNS[eventType];
+        const columns = summaryGroups.flatMap(group => group.fields);
+        const records = new Map();
+        const firstRitase = ((selectedShift - 1) * 6) + 1;
+        for (let ritase = firstRitase; ritase <= selectedShift * 6; ritase++) {
+            records.set(ritase, {
+                ritase,
+                quantities: Object.fromEntries(columns.map(column => [column.key, null]))
+            });
+        }
+
+        events.filter(event => event.event_type === eventType).forEach(event => {
+            const ritaseNumber = getMilkrunNumber(event.ritase);
+            const eventShift = getMilkrunNumber(event.shift) || (ritaseNumber ? Math.ceil(ritaseNumber / 6) : null);
+            if (eventShift !== selectedShift || ritaseNumber === null) return;
+            if (!records.has(ritaseNumber)) {
+                records.set(ritaseNumber, {
+                    ritase: ritaseNumber,
+                    quantities: Object.fromEntries(columns.map(column => [column.key, null]))
+                });
+            }
+
+            const record = records.get(ritaseNumber);
+            const formData = getMilkrunGoogleFormData(event);
+            const quantities = formData && formData.quantities;
+            if (!quantities) return;
+            columns.forEach(column => {
+                const rawValue = quantities[column.key];
+                if (rawValue === null || rawValue === undefined || rawValue === '') return;
+                const quantity = Number(rawValue);
+                if (Number.isFinite(quantity) && quantity >= 0) {
+                    record.quantities[column.key] = (record.quantities[column.key] || 0) + quantity;
+                }
+            });
+        });
+
+        const sortedRecords = Array.from(records.values()).sort((left, right) => left.ritase - right.ritase);
+        const table = document.createElement('table');
+        table.className = 'history-table milkrun-summary-table';
+        const caption = document.createElement('caption');
+        caption.textContent = eventType === 'CHECK_IN'
+            ? `Resume unloading • Shift ${selectedShift}`
+            : `Resume loading dan sisa • Shift ${selectedShift}`;
+        table.appendChild(caption);
+
+        const head = document.createElement('thead');
+        const groupHeader = document.createElement('tr');
+        ['Shift', 'Ritase'].forEach(label => {
+            const cell = document.createElement('th');
+            cell.rowSpan = 2;
+            cell.scope = 'col';
+            cell.textContent = label;
+            groupHeader.appendChild(cell);
+        });
+        summaryGroups.forEach(group => {
+            const cell = document.createElement('th');
+            cell.colSpan = group.fields.length;
+            cell.scope = 'colgroup';
+            cell.textContent = group.label;
+            groupHeader.appendChild(cell);
+        });
+        head.appendChild(groupHeader);
+
+        const fieldHeader = document.createElement('tr');
+        columns.forEach(column => {
+            const cell = document.createElement('th');
+            cell.scope = 'col';
+            cell.textContent = column.label;
+            fieldHeader.appendChild(cell);
+        });
+        head.appendChild(fieldHeader);
+        table.appendChild(head);
+
+        const body = document.createElement('tbody');
+        const totals = Object.fromEntries(columns.map(column => [column.key, { value: 0, hasValue: false }]));
+        sortedRecords.forEach(record => {
+            const row = document.createElement('tr');
+            [ `SHIFT ${selectedShift}`, `Ritase ${record.ritase}` ].forEach(value => {
+                const cell = document.createElement('td');
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+            columns.forEach(column => {
+                const quantity = record.quantities[column.key];
+                const cell = document.createElement('td');
+                cell.textContent = quantity === null ? '—' : String(quantity);
+                row.appendChild(cell);
+                if (quantity !== null) {
+                    totals[column.key].value += quantity;
+                    totals[column.key].hasValue = true;
+                }
+            });
+            body.appendChild(row);
+        });
+        const totalRow = document.createElement('tr');
+        totalRow.className = 'milkrun-shift-total';
+        const totalLabel = document.createElement('td');
+        totalLabel.colSpan = 2;
+        totalLabel.textContent = `TOTAL SHIFT ${selectedShift}`;
+        totalRow.appendChild(totalLabel);
+        columns.forEach(column => {
+            const cell = document.createElement('td');
+            cell.textContent = totals[column.key].hasValue ? String(totals[column.key].value) : '—';
+            totalRow.appendChild(cell);
+        });
+        body.appendChild(totalRow);
+        table.appendChild(body);
+        container.replaceChildren(table);
+    }
+
+    let milkrunMonitoringEvents = [];
+
+    function renderMilkrunQuantitySummary(events, selectedShift) {
+        renderMilkrunSummaryTable(document.getElementById('milkrunUnloadingSummary'), events, 'CHECK_IN', selectedShift);
+        renderMilkrunSummaryTable(document.getElementById('milkrunLoadingSummary'), events, 'CHECK_OUT', selectedShift);
+    }
+
+    function renderMilkrunMonitoring(events) {
+        milkrunMonitoringEvents = events;
+        renderMilkrunShiftSummary();
+    }
+
+    function renderMilkrunShiftSummary() {
+        const storedShift = localStorage.getItem('shiftAktif') || getShiftOtomatis().split(' ')[1];
+        const selectedShift = getMilkrunNumber(storedShift) || 1;
+        renderMilkrunQuantitySummary(milkrunMonitoringEvents, selectedShift);
+
+        const records = groupMilkrunEvents(milkrunMonitoringEvents)
+            .filter(record => getMilkrunNumber(record.shift) === selectedShift);
+        const list = document.getElementById('milkrunRecordList');
+        list.replaceChildren();
+        if (records.length === 0) {
+            setMilkrunMonitorMessage(list, `Belum ada input milkrun untuk Shift ${selectedShift}.`);
+            return;
+        }
+        records.forEach(record => list.appendChild(renderMilkrunRecord(record)));
+    }
+
+    async function loadMilkrunMonitoring() {
+        const requestId = ++milkrunMonitoringRequestId;
+        const refreshButton = document.getElementById('btnMilkrunRefresh');
+        const status = document.getElementById('milkrunMonitorStatus');
+        const workDate = getLocalMilkrunWorkDate();
+        const [year, month, day] = workDate.split('-').map(Number);
+        document.getElementById('milkrunMonitorDate').textContent = new Intl.DateTimeFormat('id-ID', {
+            weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+        }).format(new Date(year, month - 1, day));
+        if (!milkrunMonitoringLoaded) renderMilkrunMonitoring([]);
+        refreshButton.disabled = true;
+        refreshButton.textContent = 'MEMUAT...';
+        status.hidden = false;
+        status.className = 'milkrun-monitor-message';
+        status.textContent = milkrunMonitoringLoaded ? 'Memperbarui data milkrun...' : 'Menghubungkan ke data milkrun...';
+
+        try {
+            const response = await fetch(`${API_BASE}/api/milkrun/events?date=${encodeURIComponent(workDate)}`);
+            if (!response.ok) {
+                if (response.status === 404) {
+                    throw new Error('Endpoint monitoring belum tersedia di backend. Backend perlu di-deploy ulang.');
+                }
+                throw new Error(`API monitoring merespons HTTP ${response.status}.`);
+            }
+            let result;
+            try {
+                result = await response.json();
+            } catch (_) {
+                throw new Error('Respons data monitoring tidak dapat dibaca.');
+            }
+            if (!result || !result.success || !Array.isArray(result.data)) {
+                throw new Error((result && result.message) || 'Data monitoring milkrun gagal dimuat.');
+            }
+            if (requestId === milkrunMonitoringRequestId) {
+                const events = result.data.filter(event => !event.status || event.status === 'ACTIVE');
+                renderMilkrunMonitoring(events);
+                milkrunMonitoringLoaded = true;
+                status.hidden = true;
+            }
+        } catch (error) {
+            if (requestId === milkrunMonitoringRequestId) {
+                const endpointMissing = error instanceof Error && error.message.includes('Endpoint monitoring belum tersedia');
+                const message = endpointMissing
+                    ? 'Monitoring Milkrun belum aktif di server. Data akan tampil setelah backend diperbarui.'
+                    : 'Data Milkrun belum berhasil dimuat. Coba muat ulang beberapa saat lagi.';
+                status.hidden = false;
+                status.className = 'milkrun-monitor-message error';
+                status.textContent = message;
+                console.error('Gagal memuat monitoring milkrun:', error);
+            }
+        } finally {
+            if (requestId === milkrunMonitoringRequestId) {
+                refreshButton.disabled = false;
+                refreshButton.textContent = 'MUAT ULANG';
+            }
+        }
+    }
+
+    document.getElementById('btnMilkrunRefresh').addEventListener('click', () => {
+        void loadMilkrunMonitoring();
+    });
+    registerSocketHandler('MILKRUN_EVENT_UPDATE', () => {
+        void loadMilkrunMonitoring();
+    });
+    void loadMilkrunMonitoring();
 
     if (socket) {
         socket.on('connect', () => updateRealtimeStatus(true, 'DIGITAL HANDLING SYSTEM ACTIVE'));
@@ -965,13 +1475,13 @@
             {rit: 2, jam: "08:10 - 09:15", targetInJ4: "08:10", targetOutJ4: "08:25", realInJ4: "-", realOutJ4: "-", targetInJ3: "08:30", targetOutJ3: "08:45", realInJ3: "-", realOutJ3: "-", targetInJ6: "08:50", targetOutJ6: "09:15", realInJ6: "-", realOutJ6: "-", or: "In J4"},
             {rit: 3, jam: "09:20 - 10:25", targetInJ4: "09:20", targetOutJ4: "09:35", realInJ4: "-", realOutJ4: "-", targetInJ3: "09:40", targetOutJ3: "09:55", realInJ3: "-", realOutJ3: "-", targetInJ6: "10:00", targetOutJ6: "10:25", realInJ6: "-", realOutJ6: "-", or: "In J4"},
             {rit: 4, jam: "10:30 - 11:35", targetInJ4: "10:30", targetOutJ4: "10:45", realInJ4: "-", realOutJ4: "-", targetInJ3: "10:50", targetOutJ3: "11:05", realInJ3: "-", realOutJ3: "-", targetInJ6: "11:10", targetOutJ6: "11:35", realInJ6: "-", realOutJ6: "-", or: "In J4"},
-            {rit: 5, jam: "11:40 - 13:40", targetInJ4: "11:40", targetOutJ4: "12:50", realInJ4: "-", realOutJ4: "-", targetInJ3: "12:55", targetOutJ3: "13:10", realInJ3: "-", realOutJ3: "-", targetInJ6: "13:15", targetOutJ6: "13:40", realInJ6: "-", realOutJ6: "-", or: "In J4"},
+            {rit: 5, jam: "11:40 - 13:40", targetInJ4: "11:40", targetOutJ4: "12:50", realInJ4: "-", realOutJ4: "-", targetInJ3: "12:55", targetOutJ3: "13:10", realInJ3: "-", realOutJ3: "-", targetInJ6: "13:15", targetOutJ6: "13:40", realInJ6: "-", realOutJ6: "-", or: "In J4", breakNote: "Istirahat 11:40 - 12:35", breakHighlight: "targetInJ4"},
             {rit: 6, jam: "13:45 - 14:50", targetInJ4: "13:45", targetOutJ4: "14:00", realInJ4: "-", realOutJ4: "-", targetInJ3: "14:05", targetOutJ3: "14:20", realInJ3: "-", realOutJ3: "-", targetInJ6: "14:25", targetOutJ6: "14:50", realInJ6: "-", realOutJ6: "-", or: "In J4"}
         ],
         2: [
             {rit: 7, jam: "14:55 - 16:00", targetInJ4: "14:55", targetOutJ4: "15:10", realInJ4: "-", realOutJ4: "-", targetInJ3: "15:15", targetOutJ3: "15:30", realInJ3: "-", realOutJ3: "-", targetInJ6: "15:35", targetOutJ6: "16:00", realInJ6: "-", realOutJ6: "-", or: "In J4"},
-            {rit: 8, jam: "16:05 - 17:25", targetInJ4: "16:05", targetOutJ4: "16:35", realInJ4: "-", realOutJ4: "-", targetInJ3: "16:40", targetOutJ3: "16:55", realInJ3: "-", realOutJ3: "-", targetInJ6: "17:00", targetOutJ6: "17:25", realInJ6: "-", realOutJ6: "-", or: "In J4"},
-            {rit: 9, jam: "17:30 - 19:20", targetInJ4: "17:30", targetOutJ4: "18:30", realInJ4: "-", realOutJ4: "-", targetInJ3: "18:35", targetOutJ3: "18:50", realInJ3: "-", realOutJ3: "-", targetInJ6: "18:55", targetOutJ6: "19:20", realInJ6: "-", realOutJ6: "-", or: "In J4"},
+            {rit: 8, jam: "16:05 - 17:25", targetInJ4: "16:05", targetOutJ4: "16:35", realInJ4: "-", realOutJ4: "-", targetInJ3: "16:40", targetOutJ3: "16:55", realInJ3: "-", realOutJ3: "-", targetInJ6: "17:00", targetOutJ6: "17:25", realInJ6: "-", realOutJ6: "-", or: "In J4", breakNote: "Sholat Ashar 16:05 - 16:20", breakHighlight: "targetInJ4"},
+            {rit: 9, jam: "17:30 - 19:20", targetInJ4: "17:30", targetOutJ4: "18:30", realInJ4: "-", realOutJ4: "-", targetInJ3: "18:35", targetOutJ3: "18:50", realInJ3: "-", realOutJ3: "-", targetInJ6: "18:55", targetOutJ6: "19:20", realInJ6: "-", realOutJ6: "-", or: "In J4", breakNote: "Ishoma 17:45 - 18:30", breakHighlight: "targetOutJ4"},
             {rit: 10, jam: "19:25 - 20:30", targetInJ4: "19:25", targetOutJ4: "19:40", realInJ4: "-", realOutJ4: "-", targetInJ3: "19:45", targetOutJ3: "20:00", realInJ3: "-", realOutJ3: "-", targetInJ6: "20:05", targetOutJ6: "20:30", realInJ6: "-", realOutJ6: "-", or: "In J4"},
             {rit: 11, jam: "20:35 - 21:40", targetInJ4: "20:35", targetOutJ4: "20:50", realInJ4: "-", realOutJ4: "-", targetInJ3: "20:55", targetOutJ3: "21:10", realInJ3: "-", realOutJ3: "-", targetInJ6: "21:15", targetOutJ6: "21:40", realInJ6: "-", realOutJ6: "-", or: "In J4"},
             {rit: 12, jam: "21:45 - 22:50", targetInJ4: "21:45", targetOutJ4: "22:00", realInJ4: "-", realOutJ4: "-", targetInJ3: "22:05", targetOutJ3: "22:20", realInJ3: "-", realOutJ3: "-", targetInJ6: "22:25", targetOutJ6: "22:50", realInJ6: "-", realOutJ6: "-", or: "In J4"}
@@ -979,9 +1489,9 @@
         3: [
             {rit: 13, jam: "22:55 - 00:00", targetInJ4: "22:55", targetOutJ4: "23:10", realInJ4: "-", realOutJ4: "-", targetInJ3: "23:15", targetOutJ3: "23:30", realInJ3: "-", realOutJ3: "-", targetInJ6: "23:35", targetOutJ6: "00:00", realInJ6: "-", realOutJ6: "-", or: "In J4"},
             {rit: 14, jam: "00:05 - 01:10", targetInJ4: "00:05", targetOutJ4: "00:20", realInJ4: "-", realOutJ4: "-", targetInJ3: "00:25", targetOutJ3: "00:40", realInJ3: "-", realOutJ3: "-", targetInJ6: "00:45", targetOutJ6: "01:10", realInJ6: "-", realOutJ6: "-", or: "In J4"},
-            {rit: 15, jam: "01:15 - 03:05", targetInJ4: "01:15", targetOutJ4: "02:15", realInJ4: "-", realOutJ4: "-", targetInJ3: "02:20", targetOutJ3: "02:35", realInJ3: "-", realOutJ3: "-", targetInJ6: "02:40", targetOutJ6: "03:05", realInJ6: "-", realOutJ6: "-", or: "In J4"},
+            {rit: 15, jam: "01:15 - 03:05", targetInJ4: "01:15", targetOutJ4: "02:15", realInJ4: "-", realOutJ4: "-", targetInJ3: "02:20", targetOutJ3: "02:35", realInJ3: "-", realOutJ3: "-", targetInJ6: "02:40", targetOutJ6: "03:05", realInJ6: "-", realOutJ6: "-", or: "In J4", breakNote: "Istirahat 01:30 - 02:15", breakHighlight: "targetOutJ4"},
             {rit: 16, jam: "03:10 - 04:15", targetInJ4: "03:10", targetOutJ4: "03:25", realInJ4: "-", realOutJ4: "-", targetInJ3: "03:30", targetOutJ3: "03:45", realInJ3: "-", realOutJ3: "-", targetInJ6: "03:50", targetOutJ6: "04:15", realInJ6: "-", realOutJ6: "-", or: "In J4"},
-            {rit: 17, jam: "04:20 - 05:40", targetInJ4: "04:20", targetOutJ4: "04:50", realInJ4: "-", realOutJ4: "-", targetInJ3: "04:55", targetOutJ3: "05:10", realInJ3: "-", realOutJ3: "-", targetInJ6: "05:15", targetOutJ6: "05:40", realInJ6: "-", realOutJ6: "-", or: "In J4"},
+            {rit: 17, jam: "04:20 - 05:40", targetInJ4: "04:20", targetOutJ4: "04:50", realInJ4: "-", realOutJ4: "-", targetInJ3: "04:55", targetOutJ3: "05:10", realInJ3: "-", realOutJ3: "-", targetInJ6: "05:15", targetOutJ6: "05:40", realInJ6: "-", realOutJ6: "-", or: "In J4", breakNote: "Sholat Subuh 04:35 - 04:50", breakHighlight: "targetOutJ4"},
             {rit: 18, jam: "05:45 - 06:50", targetInJ4: "05:45", targetOutJ4: "06:00", realInJ4: "-", realOutJ4: "-", targetInJ3: "06:05", targetOutJ3: "06:20", realInJ3: "-", realOutJ3: "-", targetInJ6: "06:25", targetOutJ6: "06:50", realInJ6: "-", realOutJ6: "-", or: "In J4"}
         ]
     };
@@ -1004,6 +1514,8 @@
             const valOutJ3 = hitungSelisihMenit(item.targetOutJ3, item.realOutJ3);
             const valInJ6 = hitungSelisihMenit(item.targetInJ6, item.realInJ6);
             const valOutJ6 = hitungSelisihMenit(item.targetOutJ6, item.realOutJ6);
+            const breakNoteHtml = item.breakNote ? `<small class="schedule-break-note">${item.breakNote}</small>` : '';
+            const breakCellClass = (field) => item.breakHighlight === field ? 'schedule-break-highlight' : '';
 
             const orIn = item.orIn || item.or || 'In J4';
             const orOut = item.orOut || 'Out J4';
@@ -1011,13 +1523,13 @@
             tbody.innerHTML += `
                 <tr data-ritase="${item.rit}" style="background-color: ${bgRit}; color: #0f172a; text-align: center;">
                     <td style="border: 1px solid #cbd5e1; font-weight: 900; vertical-align: middle;">${item.rit}</td>
-                    <td style="border: 1px solid #cbd5e1; font-weight: 800; vertical-align: middle; font-size: 13px;">${item.jam}</td>
-                    <td style="border: 1px solid #cbd5e1; vertical-align: middle; padding: 7px 3px;">${getCellHtml(item.targetInJ4, valInJ4, item.realInJ4, item.jam, shiftNum)}</td>
-                    <td style="border: 1px solid #cbd5e1; vertical-align: middle; padding: 7px 3px;">${getCellHtml(item.targetOutJ4, valOutJ4, item.realOutJ4, item.jam, shiftNum)}</td>
-                    <td style="border: 1px solid #cbd5e1; vertical-align: middle; padding: 7px 3px;">${getCellHtml(item.targetInJ3, valInJ3, item.realInJ3, item.jam, shiftNum)}</td>
-                    <td style="border: 1px solid #cbd5e1; vertical-align: middle; padding: 7px 3px;">${getCellHtml(item.targetOutJ3, valOutJ3, item.realOutJ3, item.jam, shiftNum)}</td>
-                    <td style="border: 1px solid #cbd5e1; vertical-align: middle; padding: 7px 3px;">${getCellHtml(item.targetInJ6, valInJ6, item.realInJ6, item.jam, shiftNum)}</td>
-                    <td style="border: 1px solid #cbd5e1; vertical-align: middle; padding: 7px 3px;">${getCellHtml(item.targetOutJ6, valOutJ6, item.realOutJ6, item.jam, shiftNum)}</td>
+                    <td style="border: 1px solid #cbd5e1; font-weight: 800; vertical-align: middle; font-size: 13px;">${item.jam}${breakNoteHtml}</td>
+                    <td class="${breakCellClass('targetInJ4')}" style="border: 1px solid #cbd5e1; vertical-align: middle; padding: 7px 3px;">${getCellHtml(item.targetInJ4, valInJ4, item.realInJ4, item.jam, shiftNum)}</td>
+                    <td class="${breakCellClass('targetOutJ4')}" style="border: 1px solid #cbd5e1; vertical-align: middle; padding: 7px 3px;">${getCellHtml(item.targetOutJ4, valOutJ4, item.realOutJ4, item.jam, shiftNum)}</td>
+                    <td class="${breakCellClass('targetInJ3')}" style="border: 1px solid #cbd5e1; vertical-align: middle; padding: 7px 3px;">${getCellHtml(item.targetInJ3, valInJ3, item.realInJ3, item.jam, shiftNum)}</td>
+                    <td class="${breakCellClass('targetOutJ3')}" style="border: 1px solid #cbd5e1; vertical-align: middle; padding: 7px 3px;">${getCellHtml(item.targetOutJ3, valOutJ3, item.realOutJ3, item.jam, shiftNum)}</td>
+                    <td class="${breakCellClass('targetInJ6')}" style="border: 1px solid #cbd5e1; vertical-align: middle; padding: 7px 3px;">${getCellHtml(item.targetInJ6, valInJ6, item.realInJ6, item.jam, shiftNum)}</td>
+                    <td class="${breakCellClass('targetOutJ6')}" style="border: 1px solid #cbd5e1; vertical-align: middle; padding: 7px 3px;">${getCellHtml(item.targetOutJ6, valOutJ6, item.realOutJ6, item.jam, shiftNum)}</td>
                     <td style="border: 1px solid #cbd5e1; font-weight: 800; vertical-align: middle; font-size: 11px; background: ${index % 2 === 0 ? '#f8fafc' : '#e2e8f0'}; padding: 0;">
                         <div style="padding: 4px 2px; border-bottom: 1px solid #cbd5e1;">${orIn}</div>
                         <div style="padding: 4px 2px;">${orOut}</div>
@@ -1176,6 +1688,7 @@
     window.updateShift = function(num) {
         localStorage.setItem('shiftAktif', num);
         showShift(num);
+        renderMilkrunShiftSummary();
     };
 
     const svgAssets = {
@@ -1202,11 +1715,8 @@
         document.querySelectorAll('.dot').forEach((dot, i) => {
             dot.classList.toggle('active', i === index);
         });
-        if (index === 1) {
-            document.body.classList.add('board-2-active');
-        } else {
-            document.body.classList.remove('board-2-active');
-        }
+        document.body.classList.toggle('board-2-active', index === 1);
+        document.body.classList.toggle('board-4-active', index === 3);
     }
 
     document.querySelectorAll('.dot').forEach(dot => {
@@ -1231,7 +1741,7 @@
     }
 
     let currentBoard = 0;
-    const maxAutoBoard = 1; // HANYA BERGESER OTOMATIS ANTARA BOARD 1 (index 0) DAN BOARD 2 (index 1)
+    const autoSlideBoardIndexes = [0, 1, 3]; // Board 3 (history) remains manual.
     let autoSlideInterval = null;
     let autoSlideRestartTimeout = null;
     const autoSlideDurations = [10, 20, 30, 60];
@@ -1257,8 +1767,10 @@
 
     function autoSlide() {
         if (!slider) return;
-        // Hanya berputar otomatis antara index 0 dan 1 (Board 1 & Board 2)
-        currentBoard = (currentBoard >= maxAutoBoard) ? 0 : currentBoard + 1;
+        const currentAutoIndex = autoSlideBoardIndexes.indexOf(currentBoard);
+        currentBoard = autoSlideBoardIndexes[currentAutoIndex < 0
+            ? 0
+            : (currentAutoIndex + 1) % autoSlideBoardIndexes.length];
         slider.scrollLeft = currentBoard * slider.clientWidth;
         activateDot(currentBoard);
     }
@@ -1420,13 +1932,22 @@
         renderTabelHistory();
     });
 
-    registerSocketHandler('HISTORY_UPDATE', (logData) => {
+    function updateDashboardHistory(logData) {
         riwayatDataLokal = logData || [];
         renderFgShiftReport(riwayatDataLokal);
         document.getElementById('statDoneLnt1').innerText = riwayatDataLokal.filter(x => x.lantai == 1).length;
         document.getElementById('statDoneLnt2').innerText = riwayatDataLokal.filter(x => x.lantai == 2).length;
         document.getElementById('statDoneLnt3').innerText = riwayatDataLokal.filter(x => x.lantai == 3).length;
         renderTabelHistory();
+    }
+
+    registerSocketHandler('HISTORY_UPDATE', updateDashboardHistory);
+    registerSocketHandler('HISTORY_ROW_ADDED', (row) => {
+        if (!row || !row.id) return;
+        const existingIndex = riwayatDataLokal.findIndex(item => item.id === row.id);
+        if (existingIndex === -1) riwayatDataLokal.push(row);
+        else riwayatDataLokal[existingIndex] = row;
+        updateDashboardHistory(riwayatDataLokal);
     });
 
     let currentPageHistory = 1;
@@ -1623,6 +2144,7 @@
         showShift(shiftNum); 
         const titleEl = document.getElementById('shiftTitle');
         if (titleEl) titleEl.innerText = "SHIFT " + shiftNum;
+        renderMilkrunShiftSummary();
 
         if (isManual) {
             if (window.autoRevertTimer) clearTimeout(window.autoRevertTimer);

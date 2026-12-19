@@ -1,0 +1,217 @@
+:root {
+    --premium-navy: #07111f;
+    --premium-panel: #0d1b2e;
+    --premium-elevated: #14243a;
+    --premium-border: #263b56;
+    --premium-text: #f8fafc;
+    --premium-muted: #a6b5c8;
+    --premium-blue: #2f80ff;
+    --premium-cyan: #22d3ee;
+    --premium-green: #22c55e;
+    --premium-orange: #ff9f43;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    background:
+        linear-gradient(rgba(47, 128, 255, .025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(47, 128, 255, .025) 1px, transparent 1px),
+        #07111f !important;
+    background-size: 28px 28px, 28px 28px, auto !important;
+    color: var(--premium-text) !important;
+}
+
+.monitor-container,
+.data-container,
+.login-card,
+.container,
+.request-panel,
+.status-box,
+.form-box,
+.board-column-clean,
+.stats-floor-row,
+.fg-achievement-card,
+.action-card,
+.sidebar-drawer,
+.factory-footer {
+    border: 1px solid var(--premium-border) !important;
+    background: var(--premium-panel) !important;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, .34) !important;
+}
+
+.monitor-container,
+.data-container,
+.login-card,
+.container,
+.request-panel,
+.status-box,
+.form-box,
+.board-column-clean,
+.action-card {
+    border-radius: 20px !important;
+}
+
+.header,
+.header h1,
+.header h2,
+.header p,
+.subtext,
+.column-header-clean,
+.section-title,
+.status-title {
+    letter-spacing: -.01em;
+}
+
+.header {
+    border-bottom: 1px solid var(--premium-border) !important;
+}
+
+.menu-toggle-btn,
+.menu-toggle,
+.sidebar-menu-item,
+.nav-btn,
+.select-card,
+.btn-action,
+.btn-confirm-terima,
+.btn-submit-form,
+.btn-login,
+.btn-tv-done,
+.cancel {
+    border: 1px solid transparent !important;
+    border-radius: 12px !important;
+    font-weight: 850 !important;
+    transition: transform .16s ease, filter .16s ease, border-color .16s ease !important;
+}
+
+.menu-toggle-btn,
+.menu-toggle,
+.sidebar-menu-item,
+.nav-btn,
+.select-card {
+    background: var(--premium-elevated) !important;
+    color: var(--premium-text) !important;
+    border-color: var(--premium-border) !important;
+}
+
+.menu-toggle-btn:hover,
+.menu-toggle:hover,
+.sidebar-menu-item:hover,
+.nav-btn:hover,
+.select-card:hover,
+.btn-action:hover,
+.btn-confirm-terima:hover,
+.btn-submit-form:hover,
+.btn-login:hover,
+.btn-tv-done:hover,
+.cancel:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.select-card.card-blue,
+.select-card.card-green,
+.select-card.card-orange {
+    background: var(--premium-elevated) !important;
+}
+
+.select-card.card-blue { border-color: rgba(47, 128, 255, .7) !important; }
+.select-card.card-green { border-color: rgba(34, 197, 94, .7) !important; }
+.select-card.card-orange { border-color: rgba(255, 159, 67, .7) !important; }
+
+.btn-login,
+.btn-submit-form,
+.btn-action,
+.btn-confirm-terima,
+.btn-tv-done {
+    background: var(--premium-blue) !important;
+    box-shadow: 0 9px 22px rgba(47, 128, 255, .24) !important;
+}
+
+.btn-green,
+.status-ready,
+.status-done,
+.footer-status,
+.online-dot {
+    color: #86efac !important;
+}
+
+.time-display,
+.line-badge,
+.header h1,
+.header h2,
+.logo-area h2 {
+    background-image: linear-gradient(135deg, #fff 0%, #79d9ff 55%, #4f46e5 100%) !important;
+    background-size: 220% 220% !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+.monitor-container .header-title-area h1,
+.monitor-container .time-display {
+    animation: dashboardGradientFlow 9s ease-in-out infinite;
+}
+
+@keyframes dashboardGradientFlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.stat-card,
+.fg-shift-stat,
+.popup-box,
+.nav-bottom,
+.tabel-omg,
+.empty,
+.empty-log {
+    border: 1px solid var(--premium-border) !important;
+    background: var(--premium-elevated) !important;
+}
+
+.stat-card,
+.fg-shift-stat,
+.popup-box,
+.empty,
+.empty-log {
+    border-radius: 12px !important;
+}
+
+.tabel-omg th {
+    background: #1b3557 !important;
+}
+
+.sidebar-overlay,
+.modal-milkrun {
+    background: rgba(3, 8, 18, .78) !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+.dhs-gps-panel {
+    border: 1px solid #315d8e !important;
+    background: #0d1b2e !important;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, .48) !important;
+    border-radius: 16px !important;
+}
+
+.dhs-gps-driver,
+.dhs-gps-avatar {
+    border-radius: 12px !important;
+}
+
+@media (max-width: 640px) {
+    body { background-size: 20px 20px, 20px 20px, auto !important; }
+    .monitor-container,
+    .data-container,
+    .login-card,
+    .request-panel,
+    .status-box,
+    .form-box { border-radius: 16px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .monitor-container .header-title-area h1,
+    .monitor-container .time-display {
+        animation: none;
+    }
+}

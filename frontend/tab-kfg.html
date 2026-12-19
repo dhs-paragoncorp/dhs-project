@@ -112,16 +112,40 @@
         .btn-close-popup:hover { color: #ef4444; }
 
         /* 📝 MODAL FORM MILKRUN STYLING */
-        .modal-milkrun { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(2,6,23,0.7); backdrop-filter: blur(8px); z-index: 999; display: none; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box; }
+        .modal-milkrun { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; background: rgba(2,6,23,0.7); backdrop-filter: blur(8px); z-index: 999; display: none; justify-content: center; align-items: center; overflow-y: auto; padding: 16px; box-sizing: border-box; }
         .modal-milkrun.show { display: flex; }
-        .form-box { background: var(--bg-card); border: 1px solid var(--border); width: 100%; max-width: 380px; border-radius: 20px; padding: 25px 20px; box-sizing: border-box; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
-        .form-box h3 { margin: 0 0 20px 0; font-size: 18px; font-weight: 800; color: #38bdf8; display: flex; align-items: center; gap: 8px; }
-        .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 15px; }
+        .form-box { background: var(--bg-card); border: 1px solid var(--border); width: 100%; max-width: 400px; max-height: calc(100dvh - 32px); overflow-y: auto; border-radius: 20px; padding: 24px 20px 20px; margin: auto; box-sizing: border-box; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        .form-box h3 { margin: 0 42px 6px 0; font-size: 19px; line-height: 1.25; font-weight: 900; color: #38bdf8; display: flex; align-items: center; gap: 8px; }
+        .form-description { margin: 0 0 18px; color: var(--text-sub); font-size: 12px; line-height: 1.5; font-weight: 600; }
+        .form-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 15px; }
+        .form-group[hidden] { display: none; }
         .form-group label { font-size: 11px; font-weight: 800; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.5px; }
-        .form-group input, .form-group select { background: rgba(15, 23, 42, 0.5); border: 1px solid var(--border); color: var(--text-main); padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 600; outline: none; }
-        .form-group input:focus, .form-group select:focus { border-color: #3b82f6; }
-        .btn-submit-form { width: 100%; color: white; border: none; padding: 14px; font-weight: 800; font-size: 14px; border-radius: 12px; cursor: pointer; margin-top: 10px; }
+        .form-group input, .form-group select { width: 100%; min-height: 46px; background: rgba(15, 23, 42, 0.5); border: 1px solid var(--border); color: var(--text-main); padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 650; outline: none; box-sizing: border-box; }
+        .form-group input:focus, .form-group select:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,.15); }
+        .form-group select option { background: #131c2e; color: #f8fafc; }
+        [data-theme="light"] .form-group select option { background: #ffffff; color: #0f172a; }
+        .form-ritase-info { display: grid; gap: 6px; margin-top: 2px; padding: 10px 11px; border: 1px solid rgba(56,189,248,.2); border-radius: 10px; background: rgba(56,189,248,.07); color: var(--text-sub); font-size: 11px; font-weight: 700; line-height: 1.4; }
+        .form-ritase-info strong { color: var(--text-main); }
+        .milkrun-fieldset { min-width: 0; margin: 0 0 16px; padding: 12px 10px 0; border: 1px solid var(--border); border-radius: 12px; }
+        .milkrun-fieldset legend { padding: 0 7px; color: var(--text-main); font-size: 12px; font-weight: 900; text-transform: uppercase; }
+        .quantity-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; }
+        .milkrun-answer-section { margin: 0 0 14px; padding: 12px 12px 1px; border-radius: 12px; background: rgba(148,163,184,.06); }
+        .milkrun-answer-section h4 { margin: 0 0 12px; color: var(--text-main); font-size: 12px; font-weight: 900; text-transform: uppercase; }
+        .milkrun-answer-section[hidden], .milkrun-fieldset[hidden] { display: none; }
+        .form-other-field[hidden] { display: none; }
+        .form-helper { margin: -2px 0 14px; color: var(--text-sub); font-size: 11px; line-height: 1.45; }
+        .form-feedback { display: none; margin: 12px 0 4px; padding: 10px 11px; border-radius: 9px; font-size: 12px; font-weight: 700; line-height: 1.4; }
+        .form-feedback.show { display: block; }
+        .form-feedback.error { background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.28); color: #fca5a5; }
+        .form-feedback.success { background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.28); color: #6ee7b7; }
+        .form-feedback.pending { background: rgba(56,189,248,.12); border: 1px solid rgba(56,189,248,.28); color: #7dd3fc; }
+        .btn-submit-form { width: 100%; min-height: 48px; color: white; border: none; padding: 14px; font-weight: 900; font-size: 14px; border-radius: 12px; cursor: pointer; margin-top: 10px; transition: filter .2s, transform .2s; }
+        .btn-submit-form:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+        .btn-submit-form:disabled { cursor: wait; opacity: .7; }
+        .btn-close-popup:focus-visible, .btn-submit-form:focus-visible { outline: 3px solid #facc15; outline-offset: 3px; }
+        @media (max-width: 380px) { .quantity-grid { grid-template-columns: minmax(0, 1fr); } }
     </style>
+    <link rel="stylesheet" href="dhs-premium.css">
 </head>
 <body>
 
@@ -145,36 +169,170 @@
 </div>
 
 <div id="modalMilkrun" class="modal-milkrun">
-    <div class="form-box">
-        <button class="btn-close-popup" style="position:absolute; top:15px; right:15px;" onclick="tutupFormMilkrun()">×</button>
-        <h3 id="formTitle">🚛 MILKRUN CHECK-IN</h3>
+    <div class="form-box" role="dialog" aria-modal="true" aria-labelledby="formTitle" aria-describedby="formDescription">
+        <button type="button" class="btn-close-popup" id="btnCloseMilkrun" style="position:absolute; top:15px; right:15px;" onclick="tutupFormMilkrun()" aria-label="Tutup form">×</button>
+        <h3 id="formTitle">MILKRUN CHECK-IN</h3>
+        <p id="formDescription" class="form-description">Catat kendaraan dan jumlah troli sesuai kondisi aktual.</p>
         <form id="milkrunForm" onsubmit="submitFormMilkrun(event)">
             <input type="hidden" id="formType" value="in">
             <div class="form-group">
-                <label>Pilih Ritase Ke-</label>
-                <select id="formRitase" required>
-                    <option value="Ritase 1">Ritase 1 (08:00)</option>
-                    <option value="Ritase 2">Ritase 2 (10:30)</option>
-                    <option value="Ritase 3">Ritase 3 (13:00)</option>
-                    <option value="Ritase 4">Ritase 4 (15:30)</option>
+                <label for="formRitase">Pilih Ritase</label>
+                <select id="formRitase" required onchange="updateMilkrunRitaseInfo()">
+                    <option value="" selected disabled>Pilih ritase...</option>
+                </select>
+                <div id="formRitaseInfo" class="form-ritase-info" aria-live="polite">
+                    <span id="ritaseShiftInfo">Pilih ritase untuk melihat shift.</span>
+                    <span id="ritaseTimeInfo"></span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="formDriver">Driver</label>
+                <select id="formDriver" required data-other-input="formDriverOther">
+                    <option value="" selected disabled>Pilih driver...</option>
+                    <option>RUBAI</option><option>DEDI</option><option>MIFTAHUDIN</option>
+                    <option>AGUS</option><option>HENDRI</option><option>MAULANA</option>
+                    <option>MISJIANTO</option><option>EKO</option><option>SUPRAMONO</option>
+                    <option>SUGITO</option><option>EDY SUSILO</option><option>WILLY</option>
+                    <option>BURDAN</option><option>ECEP TRENDY</option><option>Daffa</option>
+                    <option value="OTHER">Yang lain</option>
                 </select>
             </div>
-            <div class="form-group">
-                <label>Nama Driver & Vendor</label>
-                <input type="text" id="formDriver" placeholder="Contoh: Budi - Vendor Logistik" required>
+            <div class="form-group form-other-field" id="formDriverOtherGroup" hidden>
+                <label for="formDriverOther">Nama Driver</label>
+                <input type="text" id="formDriverOther" placeholder="Masukkan nama driver" autocomplete="name">
             </div>
             <div class="form-group">
-                <label>Plat Nomor Mobil</label>
-                <input type="text" id="formPlat" placeholder="Contoh: B 9123 XZ" required>
+                <label for="formPlat">Nomor Plat Truck</label>
+                <select id="formPlat" required data-other-input="formPlatOther">
+                    <option value="" selected disabled>Pilih plat nomor...</option>
+                    <option>B 9601 SXR</option>
+                    <option>B 9600 SXR</option>
+                    <option>B 9608 SXS</option>
+                    <option>B 9022 KB</option>
+                    <option>B 9368 SXW</option>
+                    <option value="OTHER">Yang lain</option>
+                </select>
             </div>
-            <div class="form-group" id="groupTroliIn">
-                <label>Jumlah Troli Kosong (Diturunkan)</label>
-                <input type="number" id="formTroliKosong" min="0" value="0">
+            <div class="form-group form-other-field" id="formPlatOtherGroup" hidden>
+                <label for="formPlatOther">Nomor Plat Truck</label>
+                <input type="text" id="formPlatOther" placeholder="Contoh: B 9123 XZ" autocomplete="off" autocapitalize="characters">
             </div>
-            <div class="form-group" id="groupTroliOut" style="display:none;">
-                <label>Jumlah Troli Isi FG (Dinaikkan)</label>
-                <input type="number" id="formTroliIsi" min="0" value="0">
-            </div>
+
+            <fieldset class="milkrun-fieldset" id="groupTroliIn">
+                <legend>Jumlah Unloading</legend>
+                <div class="quantity-grid">
+                    <div class="form-group"><label for="formInPackSmall">Qty Unloading Troli Pack (Kecil)</label><select id="formInPackSmall" data-milkrun-quantity="unloadingPackSmall" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
+                    <div class="form-group"><label for="formInFgSmall">Qty Unloading Troli FG (Kecil)</label><select id="formInFgSmall" data-milkrun-quantity="unloadingFgSmall" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
+                    <div class="form-group"><label for="formInBulkSmall">Qty Bulk/semi-FG (troli kecil)</label><select id="formInBulkSmall" data-milkrun-quantity="bulkSemiFgSmall" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
+                    <div class="form-group"><label for="formInPackLarge">Qty Unloading Troli Pack (Besar)</label><select id="formInPackLarge" data-milkrun-quantity="unloadingPackLarge" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
+                    <div class="form-group"><label for="formInFgLarge">Qty Unloading Troli FG (Besar)</label><select id="formInFgLarge" data-milkrun-quantity="unloadingFgLarge" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
+                    <div class="form-group"><label for="formInFgPallet">Qty Unloading Troli FG (Pallet)</label><select id="formInFgPallet" data-milkrun-quantity="unloadingFgPallet" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
+                    <div class="form-group"><label for="formInBulkLarge">Qty Bulk/semi-FG (IBC/pallet)</label><select id="formInBulkLarge" data-milkrun-quantity="bulkSemiFgIbcPallet" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
+                </div>
+            </fieldset>
+            <fieldset class="milkrun-fieldset" id="groupTroliOut" hidden>
+                <legend>Jumlah Loading</legend>
+                <div class="quantity-grid">
+                    <div class="form-group"><label for="formOutPackSmall">Qty Loading Troli Pack Kosong (Kecil)</label><select id="formOutPackSmall" data-milkrun-quantity="loadingPackEmptySmall" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
+                    <div class="form-group"><label for="formOutFgSmall">Qty Loading Troli FG (Kecil)</label><select id="formOutFgSmall" data-milkrun-quantity="loadingFgSmall" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
+                    <div class="form-group"><label for="formOutBulkSmall">Qty Troli Bulk Kosong (Kecil)</label><select id="formOutBulkSmall" data-milkrun-quantity="bulkEmptySmall" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
+                    <div class="form-group"><label for="formOutPackLarge">Qty Loading Troli Pack Kosong (Besar)</label><select id="formOutPackLarge" data-milkrun-quantity="loadingPackEmptyLarge" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
+                    <div class="form-group"><label for="formOutFgLarge">Qty Loading Troli FG (Besar)</label><select id="formOutFgLarge" data-milkrun-quantity="loadingFgLarge" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
+                    <div class="form-group"><label for="formOutFgPallet">Qty Loading Troli FG (Pallet)</label><select id="formOutFgPallet" data-milkrun-quantity="loadingFgPallet" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
+                    <div class="form-group"><label for="formOutBulkLarge">Qty Troli Bulk Kosong (Besar/IBC)</label><select id="formOutBulkLarge" data-milkrun-quantity="bulkEmptyLargeIbc" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
+                    <div class="form-group"><label for="formOutSisaPackaging">Qty Sisa Packaging</label><select id="formOutSisaPackaging" data-milkrun-quantity="remainingPackaging" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
+                    <div class="form-group"><label for="formOutSisaBb">Qty Sisa BB</label><select id="formOutSisaBb" data-milkrun-quantity="remainingBb" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
+                    <div class="form-group"><label for="formOutSisaFg">Qty Sisa FG</label><select id="formOutSisaFg" data-milkrun-quantity="remainingFg" required><option value="" selected disabled>Pilih jumlah...</option></select></div>
+                </div>
+            </fieldset>
+
+            <section id="groupAnswersIn" class="milkrun-answer-section">
+                <h4>Konfirmasi Check-In</h4>
+                <div class="form-group">
+                    <label for="formInLinkTiming">Pengisian link tepat waktu?</label>
+                    <select id="formInLinkTiming" data-milkrun-answer="linkSubmissionTiming" data-other-input="formInLinkTimingOther" required>
+                        <option value="" selected disabled>Pilih jawaban...</option>
+                        <option>Truk datang tepat waktu (± 5 menit dari standar)</option>
+                        <option value="OTHER">Yang lain</option>
+                    </select>
+                </div>
+                <div class="form-group form-other-field" id="formInLinkTimingOtherGroup" hidden>
+                    <label for="formInLinkTimingOther">Keterangan</label>
+                    <input type="text" id="formInLinkTimingOther" placeholder="Jelaskan kondisi/waktu aktual">
+                </div>
+                <div class="form-group">
+                    <label for="formInArrival">Kedatangan Mobil</label>
+                    <select id="formInArrival" data-milkrun-answer="vehicleArrivalTiming" data-other-input="formInArrivalOther" required>
+                        <option value="" selected disabled>Pilih jawaban...</option>
+                        <option>On Time</option><option value="OTHER">Yang lain</option>
+                    </select>
+                </div>
+                <div class="form-group form-other-field" id="formInArrivalOtherGroup" hidden>
+                    <label for="formInArrivalOther">Keterangan Kedatangan</label>
+                    <input type="text" id="formInArrivalOther" placeholder="Tuliskan keterangan">
+                </div>
+                <div class="form-group">
+                    <label for="formInGoodsLeft">Barang yang tertinggal di rit ini?</label>
+                    <select id="formInGoodsLeft" data-milkrun-answer="remainingGoods" data-other-input="formInGoodsLeftOther" required>
+                        <option value="" selected disabled>Pilih jawaban...</option>
+                        <option>Terbawa Semua</option><option value="OTHER">Yang lain</option>
+                    </select>
+                </div>
+                <div class="form-group form-other-field" id="formInGoodsLeftOtherGroup" hidden>
+                    <label for="formInGoodsLeftOther">Barang yang Tertinggal</label>
+                    <input type="text" id="formInGoodsLeftOther" placeholder="Sebutkan barang yang tertinggal">
+                </div>
+            </section>
+
+            <section id="groupAnswersOut" class="milkrun-answer-section" hidden>
+                <h4>Konfirmasi Check-Out</h4>
+                <div class="form-group">
+                    <label for="formOutArrival">Mobil datang tepat waktu?</label>
+                    <select id="formOutArrival" data-milkrun-answer="vehicleArrivalTiming" data-other-input="formOutArrivalOther" required>
+                        <option value="" selected disabled>Pilih jawaban...</option>
+                        <option>YA</option><option value="OTHER">Yang lain</option>
+                    </select>
+                </div>
+                <div class="form-group form-other-field" id="formOutArrivalOtherGroup" hidden>
+                    <label for="formOutArrivalOther">Alasan/Keterangan</label>
+                    <input type="text" id="formOutArrivalOther" placeholder="Jelaskan jika tidak tepat waktu">
+                </div>
+                <div class="form-group">
+                    <label for="formOutDeparture">Mobil berangkat tepat waktu?</label>
+                    <select id="formOutDeparture" data-milkrun-answer="vehicleDepartureTiming" data-other-input="formOutDepartureOther" required>
+                        <option value="" selected disabled>Pilih jawaban...</option>
+                        <option>YA</option><option value="OTHER">Yang lain</option>
+                    </select>
+                </div>
+                <div class="form-group form-other-field" id="formOutDepartureOtherGroup" hidden>
+                    <label for="formOutDepartureOther">Alasan/Keterangan</label>
+                    <input type="text" id="formOutDepartureOther" placeholder="Jelaskan jika tidak tepat waktu">
+                </div>
+                <div class="form-group">
+                    <label for="formOutRouteOrder">Apakah urutan tempat pada ritase ini sudah sesuai?</label>
+                    <select id="formOutRouteOrder" data-milkrun-answer="routeOrder" data-other-input="formOutRouteOrderOther" required>
+                        <option value="" selected disabled>Pilih jawaban...</option>
+                        <option>YA, tidak ada perubahan</option><option value="OTHER">Yang lain</option>
+                    </select>
+                </div>
+                <div class="form-group form-other-field" id="formOutRouteOrderOtherGroup" hidden>
+                    <label for="formOutRouteOrderOther">Perubahan Urutan Tempat</label>
+                    <input type="text" id="formOutRouteOrderOther" placeholder="Tuliskan perubahan urutan">
+                </div>
+                <div class="form-group">
+                    <label for="formOutGoodsLeft">Barang yang tertinggal di rit ini?</label>
+                    <select id="formOutGoodsLeft" data-milkrun-answer="remainingGoods" data-other-input="formOutGoodsLeftOther" required>
+                        <option value="" selected disabled>Pilih jawaban...</option>
+                        <option>Terbawa Semua</option><option value="OTHER">Yang lain</option>
+                    </select>
+                </div>
+                <div class="form-group form-other-field" id="formOutGoodsLeftOtherGroup" hidden>
+                    <label for="formOutGoodsLeftOther">Barang yang Tertinggal</label>
+                    <input type="text" id="formOutGoodsLeftOther" placeholder="Sebutkan barang yang tertinggal">
+                </div>
+            </section>
+            <p id="formHelper" class="form-helper">Pilih ritase sesuai jadwal, lalu isi data kendaraan.</p>
+            <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
             <button type="submit" id="btnSubmitForm" class="btn-submit-form btn-blue">SIMPAN DATA CHECK-IN</button>
         </form>
     </div>
@@ -214,6 +372,7 @@
         <div class="section-title">📜 DATA LOG RIWAYAT SELESAI HARI INI</div>
         <div class="list-box" id="listRiwayat"><div class="empty">Belum ada riwayat tugas diselesaikan.</div></div>
     </div>
+
 </div>
 
 <div class="nav-bottom">
@@ -224,6 +383,50 @@
 <script>
     
     let activePopupId = null, popupTimeout = null, audioCtx = null, alarmInterval = null, alarmTimeout = null, audioUnlocked = false;
+    let milkrunFocusReturnTarget = null;
+    let isMilkrunSubmitting = false;
+    let isMilkrunSaved = false;
+
+    const milkrunRitaseSchedule = [
+        {rit: 1, time: '07:00 - 08:05', shift: 'SHIFT 1'},
+        {rit: 2, time: '08:10 - 09:15', shift: 'SHIFT 1'},
+        {rit: 3, time: '09:20 - 10:25', shift: 'SHIFT 1'},
+        {rit: 4, time: '10:30 - 11:35', shift: 'SHIFT 1'},
+        {rit: 5, time: '11:40 - 13:40', shift: 'SHIFT 1'},
+        {rit: 6, time: '13:45 - 14:50', shift: 'SHIFT 1'},
+        {rit: 7, time: '14:55 - 16:00', shift: 'SHIFT 2'},
+        {rit: 8, time: '16:05 - 17:25', shift: 'SHIFT 2'},
+        {rit: 9, time: '17:30 - 19:20', shift: 'SHIFT 2'},
+        {rit: 10, time: '19:25 - 20:30', shift: 'SHIFT 2'},
+        {rit: 11, time: '20:35 - 21:40', shift: 'SHIFT 2'},
+        {rit: 12, time: '21:45 - 22:50', shift: 'SHIFT 2'},
+        {rit: 13, time: '22:55 - 00:00', shift: 'SHIFT 3'},
+        {rit: 14, time: '00:05 - 01:10', shift: 'SHIFT 3'},
+        {rit: 15, time: '01:15 - 03:05', shift: 'SHIFT 3'},
+        {rit: 16, time: '03:10 - 04:15', shift: 'SHIFT 3'},
+        {rit: 17, time: '04:20 - 05:40', shift: 'SHIFT 3'},
+        {rit: 18, time: '05:45 - 06:50', shift: 'SHIFT 3'}
+    ];
+
+    const formRitaseSelect = document.getElementById('formRitase');
+    milkrunRitaseSchedule.forEach(item => {
+        const option = document.createElement('option');
+        option.value = `Ritase ${item.rit}`;
+        option.textContent = `${option.value} (${item.time})`;
+        formRitaseSelect.appendChild(option);
+    });
+    document.querySelectorAll('[data-milkrun-quantity]').forEach(select => {
+        for (let quantity = 0; quantity <= 10; quantity++) {
+            const option = document.createElement('option');
+            option.value = String(quantity);
+            option.textContent = String(quantity);
+            select.appendChild(option);
+        }
+    });
+    document.querySelectorAll('[data-other-input]').forEach(select => {
+        select.addEventListener('change', () => syncMilkrunOtherResponse(select));
+        syncMilkrunOtherResponse(select);
+    });
 
     const svgIcons = {
         box: `<svg viewBox="0 0 24 24"><path d="M12 21.35l-8-4.63V7.28l8 4.63v9.44zm1-9.44l8-4.63v9.44l-8 4.63v-9.44zM12 2.65l7.65 4.42L12 11.49 4.35 7.07 12 2.65z"/></svg>`,
@@ -233,47 +436,226 @@
     function bukaSidebar() { document.getElementById('sidebarDrawer').classList.add('open'); document.getElementById('sidebarOverlay').classList.add('show'); }
     function tutupSidebar() { document.getElementById('sidebarDrawer').classList.remove('open'); document.getElementById('sidebarOverlay').classList.remove('show'); }
     
-    // ⚙️ LOGIKA FORM DI SIDEBAR TABLET
+    function updateMilkrunRitaseInfo() {
+        const selectedRitase = formRitaseSelect.value;
+        const schedule = milkrunRitaseSchedule.find(item => `Ritase ${item.rit}` === selectedRitase);
+        const shiftInfo = document.getElementById('ritaseShiftInfo');
+        const timeInfo = document.getElementById('ritaseTimeInfo');
+
+        if (!schedule) {
+            shiftInfo.textContent = 'Pilih ritase untuk melihat shift.';
+            timeInfo.textContent = '';
+            return;
+        }
+
+        shiftInfo.innerHTML = `<strong>${schedule.shift}</strong>`;
+        timeInfo.textContent = `Jadwal: ${schedule.time}`;
+    }
+
+    function setMilkrunFeedback(message, state) {
+        const feedback = document.getElementById('formFeedback');
+        feedback.textContent = message;
+        feedback.className = `form-feedback show ${state}`;
+    }
+
+    function syncMilkrunOtherResponse(select) {
+        const otherInput = document.getElementById(select.dataset.otherInput);
+        const otherGroup = otherInput.closest('.form-other-field');
+        const showOtherInput = select.value === 'OTHER' && !select.disabled;
+        otherGroup.hidden = !showOtherInput;
+        otherInput.disabled = !showOtherInput;
+        otherInput.required = showOtherInput;
+    }
+
+    function setMilkrunFormMode(isCheckIn) {
+        const modeGroups = [
+            {id: 'groupTroliIn', active: isCheckIn},
+            {id: 'groupTroliOut', active: !isCheckIn},
+            {id: 'groupAnswersIn', active: isCheckIn},
+            {id: 'groupAnswersOut', active: !isCheckIn}
+        ];
+        modeGroups.forEach(({id, active}) => {
+            const group = document.getElementById(id);
+            group.hidden = !active;
+            group.querySelectorAll('input, select').forEach(field => { field.disabled = !active; });
+        });
+        document.querySelectorAll('[data-other-input]').forEach(syncMilkrunOtherResponse);
+    }
+
+    function getMilkrunFormData(tipe) {
+        const isCheckIn = tipe === 'in';
+        const quantitiesGroup = document.getElementById(isCheckIn ? 'groupTroliIn' : 'groupTroliOut');
+        const answersGroup = document.getElementById(isCheckIn ? 'groupAnswersIn' : 'groupAnswersOut');
+        const quantities = {};
+        const answers = {};
+
+        quantitiesGroup.querySelectorAll('[data-milkrun-quantity]').forEach(select => {
+            quantities[select.dataset.milkrunQuantity] = select.value === '' ? null : Number(select.value);
+        });
+        answersGroup.querySelectorAll('[data-milkrun-answer]').forEach(select => {
+            const otherInput = document.getElementById(select.dataset.otherInput);
+            answers[select.dataset.milkrunAnswer] = {
+                choice: select.value,
+                otherText: select.value === 'OTHER' ? otherInput.value.trim() : ''
+            };
+        });
+
+        return {quantities, answers};
+    }
+
+    function getMilkrunSelectValue(selectId) {
+        const select = document.getElementById(selectId);
+        if (select.value !== 'OTHER') return select.value;
+        return document.getElementById(select.dataset.otherInput).value.trim();
+    }
+
+    // Form check-in/check-out kendaraan milkrun
     function bukaFormMilkrun(tipe) {
+        milkrunFocusReturnTarget = document.querySelector('.header .menu-toggle-btn') || document.activeElement;
         tutupSidebar();
+        const form = document.getElementById('milkrunForm');
+        form.reset();
+        isMilkrunSubmitting = false;
+        isMilkrunSaved = false;
+
         document.getElementById('formType').value = tipe;
         document.getElementById('modalMilkrun').classList.add('show');
-        
-        if(tipe === 'in') {
-            document.getElementById('formTitle').innerText = "📥 MILKRUN CHECK-IN";
-            document.getElementById('formTitle').style.color = "#38bdf8";
-            document.getElementById('groupTroliIn').style.display = "flex";
-            document.getElementById('groupTroliOut').style.display = "none";
-            document.getElementById('btnSubmitForm').className = "btn-submit-form btn-blue";
-            document.getElementById('btnSubmitForm').innerText = "SIMPAN DATA CHECK-IN";
-        } else {
-            document.getElementById('formTitle').innerText = "📤 MILKRUN CHECK-OUT";
-            document.getElementById('formTitle').style.color = "#10b981";
-            document.getElementById('groupTroliIn').style.display = "none";
-            document.getElementById('groupTroliOut').style.display = "flex";
-            document.getElementById('btnSubmitForm').className = "btn-submit-form btn-green";
-            document.getElementById('btnSubmitForm').innerText = "PROSES CHECK-OUT MOBIL";
+
+        const isCheckIn = tipe === 'in';
+        const submitButton = document.getElementById('btnSubmitForm');
+        document.getElementById('formTitle').textContent = isCheckIn ? 'CHECK-IN MOBIL' : 'CHECK-OUT MOBIL';
+        document.getElementById('formTitle').style.color = isCheckIn ? '#38bdf8' : '#10b981';
+        document.getElementById('formDescription').textContent = isCheckIn
+            ? 'Catat kedatangan kendaraan dan jumlah kategori troli/barang yang diturunkan.'
+            : 'Catat kendaraan yang selesai dan jumlah kategori troli/barang yang dinaikkan.';
+        document.getElementById('formHelper').textContent = isCheckIn
+            ? 'Pastikan ritase, nama driver, dan plat nomor sudah sesuai sebelum menyimpan.'
+            : 'Check-out hanya dapat dilakukan setelah check-in. Isi jumlah sisa Packaging, BB, dan FG; pilih 0 bila tidak ada.';
+        setMilkrunFormMode(isCheckIn);
+        submitButton.className = `btn-submit-form ${isCheckIn ? 'btn-blue' : 'btn-green'}`;
+        submitButton.textContent = isCheckIn ? 'SIMPAN DATA CHECK-IN' : 'SIMPAN DATA CHECK-OUT';
+        submitButton.disabled = false;
+        document.getElementById('btnCloseMilkrun').disabled = false;
+        document.getElementById('formFeedback').className = 'form-feedback';
+        document.getElementById('formFeedback').textContent = '';
+        updateMilkrunRitaseInfo();
+        formRitaseSelect.focus();
+    }
+
+    function tutupFormMilkrun() {
+        if (isMilkrunSubmitting) return;
+        document.getElementById('modalMilkrun').classList.remove('show');
+        const form = document.getElementById('milkrunForm');
+        form.reset();
+        form.querySelectorAll('input, select').forEach(field => { field.disabled = false; });
+        document.getElementById('formFeedback').className = 'form-feedback';
+        document.getElementById('formFeedback').textContent = '';
+        document.getElementById('btnSubmitForm').disabled = false;
+        document.getElementById('btnCloseMilkrun').disabled = false;
+        updateMilkrunRitaseInfo();
+        if (milkrunFocusReturnTarget && milkrunFocusReturnTarget.isConnected) {
+            milkrunFocusReturnTarget.focus();
         }
     }
-    function tutupFormMilkrun() { document.getElementById('modalMilkrun').classList.remove('show'); document.getElementById('milkrunForm').reset(); }
-    
-    function submitFormMilkrun(e) {
+
+    async function submitFormMilkrun(e) {
         e.preventDefault();
+        if (isMilkrunSubmitting || isMilkrunSaved) return;
+
         const tipe = document.getElementById('formType').value;
+        const ritase = formRitaseSelect.value;
+        const schedule = milkrunRitaseSchedule.find(item => `Ritase ${item.rit}` === ritase);
+        if (!schedule) {
+            setMilkrunFeedback('Pilih ritase terlebih dahulu.', 'error');
+            formRitaseSelect.focus();
+            return;
+        }
+        const driver = getMilkrunSelectValue('formDriver').trim();
+        const plat = getMilkrunSelectValue('formPlat').trim().toUpperCase();
+        if (!driver || !plat) {
+            setMilkrunFeedback('Pilih driver dan plat nomor kendaraan.', 'error');
+            return;
+        }
+
+        const sessionUser = (() => {
+            try {
+                const user = JSON.parse(localStorage.getItem('dhs_user') || '{}');
+                return user && typeof user === 'object' ? user : {};
+            } catch (_) {
+                return {};
+            }
+        })();
+        const now = new Date();
+        const workDate = [
+            now.getFullYear(),
+            String(now.getMonth() + 1).padStart(2, '0'),
+            String(now.getDate()).padStart(2, '0')
+        ].join('-');
         const payload = {
-            ritase: document.getElementById('formRitase').value,
-            driver: document.getElementById('formDriver').value,
-            plat: document.getElementById('formPlat').value,
-            troliKosong: document.getElementById('formTroliKosong').value,
-            troliIsi: document.getElementById('formTroliIsi').value,
-            waktu: new Date().toLocaleTimeString('id-ID', {hour: '2-digit', minute:'2-digit'})
+            ritase,
+            driver,
+            plat,
+            shift: schedule.shift,
+            workDate,
+            recordedBy: typeof sessionUser.username === 'string' ? sessionUser.username : 'KFG',
+            waktu: now.toLocaleTimeString('id-ID', {hour: '2-digit', minute:'2-digit'}),
+            formData: getMilkrunFormData(tipe)
         };
-        
-        // Kirim data via Socket ke Server agar langsung ter-render di TV Monitoring
-        socket.emit(tipe === 'in' ? 'MILKRUN_CHECKIN_SUBMIT' : 'MILKRUN_CHECKOUT_SUBMIT', payload);
-        alert(`Berhasil Kirim Data Milkrun ${tipe === 'in' ? 'Check-In' : 'Check-Out'}!`);
-        tutupFormMilkrun();
+
+        const submitButton = document.getElementById('btnSubmitForm');
+        const closeButton = document.getElementById('btnCloseMilkrun');
+        const submitLabel = tipe === 'in' ? 'SIMPAN DATA CHECK-IN' : 'SIMPAN DATA CHECK-OUT';
+        isMilkrunSubmitting = true;
+        submitButton.disabled = true;
+        closeButton.disabled = true;
+        submitButton.textContent = 'MENYIMPAN...';
+        setMilkrunFeedback('Sedang menyimpan data kendaraan...', 'pending');
+
+        try {
+            const response = await fetch(
+                `${API_BASE}/api/milkrun/${tipe === 'in' ? 'check-in' : 'check-out'}`,
+                {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                }
+            );
+            let result;
+            try {
+                result = await response.json();
+            } catch (_) {
+                throw new Error('Respons server tidak dapat dibaca. Coba lagi.');
+            }
+            if (!response.ok || !result || !result.success) {
+                throw new Error((result && result.message) || 'Data milkrun gagal disimpan.');
+            }
+
+            isMilkrunSaved = true;
+            setMilkrunFeedback(`${tipe === 'in' ? 'Check-in' : 'Check-out'} berhasil disimpan untuk ${ritase}.`, 'success');
+            submitButton.textContent = 'DATA TERSIMPAN';
+            document.getElementById('milkrunForm').querySelectorAll('input:not([type="hidden"]), select').forEach(field => {
+                field.disabled = true;
+            });
+        } catch (error) {
+            setMilkrunFeedback(error instanceof Error ? error.message : 'Data milkrun gagal disimpan. Coba lagi.', 'error');
+        } finally {
+            isMilkrunSubmitting = false;
+            closeButton.disabled = false;
+            if (!isMilkrunSaved) {
+                submitButton.disabled = false;
+                submitButton.textContent = submitLabel;
+            }
+        }
     }
+
+    document.getElementById('modalMilkrun').addEventListener('click', event => {
+        if (event.target === event.currentTarget) tutupFormMilkrun();
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && document.getElementById('modalMilkrun').classList.contains('show')) {
+            tutupFormMilkrun();
+        }
+    });
     // 1. Fungsi Ganti Shift (Diletakkan di luar fungsi lainnya)
 function gantiShift(shiftName) {
     console.log("Mengirim perintah ganti shift ke:", shiftName);
@@ -302,12 +684,21 @@ function toggleTheme() {
         tutupSidebar();
         if(confirm("Bersihkan semua antrean aktif? History tetap tersimpan dan tidak akan dihapus.")) fetch(`${API_BASE}/api/request/reset-all`, { method: 'POST' });
     }
-    
+
     function bukaTab(target) {
-        document.getElementById('pageTugas').classList.remove('active'); document.getElementById('pageRiwayat').classList.remove('active');
-        document.getElementById('btnTabTugas').classList.remove('active'); document.getElementById('btnTabRiwayat').classList.remove('active');
-        if(target === 'tugas') { document.getElementById('pageTugas').classList.add('active'); document.getElementById('btnTabTugas').classList.add('active'); } 
-        else { document.getElementById('pageRiwayat').classList.add('active'); document.getElementById('btnTabRiwayat').classList.add('active'); }
+        const tabs = {
+            tugas: ['pageTugas', 'btnTabTugas'],
+            riwayat: ['pageRiwayat', 'btnTabRiwayat']
+        };
+        if (!tabs[target]) return;
+        Object.entries(tabs).forEach(([name, [pageId, buttonId]]) => {
+            const active = name === target;
+            document.getElementById(pageId).classList.toggle('active', active);
+            const button = document.getElementById(buttonId);
+            button.classList.toggle('active', active);
+            if (active) button.setAttribute('aria-current', 'page');
+            else button.removeAttribute('aria-current');
+        });
     }
 
     function unlockAudio() {

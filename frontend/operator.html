@@ -58,6 +58,22 @@
         .section-title { font-size: 16px; font-weight: 800; text-align: center; margin: 0; }
         .section-sub { font-size: 13px; color: var(--text-sub); text-align: center; margin: -15px 0 5px 0; font-weight: 600; }
         .grid-selector { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: clamp(8px, 1.5vw, 18px); }
+        .external-shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.7vw, 18px); }
+        .external-shortcut { min-width: 0; min-height: 104px; display: flex; align-items: center; gap: 16px; padding: 16px 20px; border: 1px solid var(--border); border-radius: 18px; background: var(--bg-card); color: var(--text-main); text-decoration: none; box-shadow: 0 6px 18px rgba(15,23,42,.07); transition: border-color .2s, transform .2s, box-shadow .2s; }
+        .external-shortcut:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(15,23,42,.12); }
+        .external-shortcut-3s { border-color: rgba(37,99,235,.28); background: linear-gradient(115deg, rgba(37,99,235,.11), var(--bg-card) 65%); }
+        .external-shortcut-3s:hover { border-color: #2563eb; }
+        .external-shortcut-machine { border-color: rgba(16,185,129,.3); background: linear-gradient(115deg, rgba(16,185,129,.11), var(--bg-card) 65%); }
+        .external-shortcut-machine:hover { border-color: #059669; }
+        .external-shortcut-icon { width: 54px; height: 54px; flex: 0 0 54px; display: grid; place-items: center; border-radius: 15px; background: linear-gradient(145deg, #3b82f6, #1d4ed8); color: #fff; font-size: 22px; font-weight: 900; box-shadow: 0 7px 16px rgba(37,99,235,.24); }
+        .external-shortcut-machine .external-shortcut-icon { background: linear-gradient(145deg, #10b981, #047857); box-shadow: 0 7px 16px rgba(5,150,105,.22); }
+        .external-shortcut-label { min-width: 0; font-size: 16px; font-weight: 900; }
+        .external-shortcut-label small { display: block; margin-top: 5px; color: var(--text-sub); font-size: 12px; font-weight: 600; }
+        .external-shortcut-arrow { width: 34px; height: 34px; flex: 0 0 34px; margin-left: auto; display: grid; place-items: center; border-radius: 50%; background: rgba(37,99,235,.1); color: #2563eb; font-size: 18px; font-weight: 800; }
+        .external-shortcut-machine .external-shortcut-arrow { background: rgba(16,185,129,.12); color: #059669; }
+        [data-theme="dark"] .external-shortcut-3s { background: linear-gradient(115deg, rgba(37,99,235,.2), var(--bg-card) 72%); }
+        [data-theme="dark"] .external-shortcut-machine { background: linear-gradient(115deg, rgba(16,185,129,.18), var(--bg-card) 72%); }
+        [data-theme="dark"] .external-shortcut-machine .external-shortcut-arrow { color: #34d399; }
         
         .select-card { min-width: 0; background: var(--bg-card); border: 2px solid var(--border); border-radius: 16px; padding: clamp(14px, 2.5vw, 24px) 10px; text-align: center; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(8px, 1.7vw, 16px); box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
         .select-card svg { width: clamp(34px, 5.8vw, 56px); height: clamp(34px, 5.8vw, 56px); fill: currentColor; }
@@ -136,6 +152,11 @@
             .select-card svg { width: 32px; height: 32px; }
             .select-card span { text-align: left; }
             .log-item { align-items: flex-start; }
+            .external-shortcut { min-height: 84px; padding: 12px; gap: 10px; }
+            .external-shortcut-icon { width: 42px; height: 42px; flex-basis: 42px; font-size: 18px; }
+            .external-shortcut-label { font-size: 12px; }
+            .external-shortcut-label small { font-size: 9px; }
+            .external-shortcut-arrow { width: 28px; height: 28px; flex-basis: 28px; }
         }
     </style>
 </head>
@@ -175,6 +196,18 @@
             <div class="select-card card-blue" onclick="kirimRequest('TROLI_BESAR')"><div id="iconTroliBesar"></div><span>Troli Besar</span></div>
             <div class="select-card card-green" onclick="kirimRequest('TROLI_KECIL')"><div id="iconTroliKecil"></div><span>Pallet Kayu</span></div>
             <div class="select-card card-orange" onclick="kirimRequest('FG_FULL')"><div id="iconFgFull"></div><span>Kirim FG Full</span></div>
+        </div>
+        <div class="external-shortcuts" aria-label="Shortcut tools">
+            <a class="external-shortcut external-shortcut-3s" href="https://3s-semisolid.vercel.app/" target="_blank" rel="noopener noreferrer">
+                <span class="external-shortcut-icon" aria-hidden="true">3S</span>
+                <span class="external-shortcut-label">Web 3S<small>Buka di tab baru</small></span>
+                <span class="external-shortcut-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="external-shortcut external-shortcut-machine" href="https://setting-mesin.vercel.app/" target="_blank" rel="noopener noreferrer">
+                <span class="external-shortcut-icon" aria-hidden="true">⚙</span>
+                <span class="external-shortcut-label">Setting Mesin<small>Buka di tab baru</small></span>
+                <span class="external-shortcut-arrow" aria-hidden="true">↗</span>
+            </a>
         </div>
     </div>
 
@@ -467,15 +500,21 @@
         }
     }
 
-    setInterval(refreshOperatorQueue, 5000);
+    let operatorSocket = null;
+    function refreshOperatorQueueIfDisconnected() {
+        if (!operatorSocket || !operatorSocket.connected) refreshOperatorQueue();
+    }
+
+    setInterval(refreshOperatorQueueIfDisconnected, 30000);
     document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') refreshOperatorQueue();
+        if (document.visibilityState === 'visible') refreshOperatorQueueIfDisconnected();
     });
 
     const scriptIo = document.createElement('script');
     scriptIo.src = `${API_BASE}/socket.io/socket.io.js`;
     scriptIo.onload = () => {
-        const socket = io(API_BASE);
+        operatorSocket = io(API_BASE);
+        const socket = operatorSocket;
         
         socket.on('DATA_ANTREAN_UPDATE', (data) => {
             const boxAktif = document.getElementById('boxRequestAktif');

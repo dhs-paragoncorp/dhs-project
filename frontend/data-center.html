@@ -918,6 +918,7 @@
             70% { opacity: .45; transform: scale(.88); }
         }
     </style>
+    <link rel="stylesheet" href="dhs-premium.css">
 </head>
 <body>
 
@@ -1751,6 +1752,14 @@
         });
 
         socket.on('HISTORY_UPDATE', renderTable);
+        socket.on('HISTORY_ROW_ADDED', row => {
+            if (!row || !row.id) return;
+            const updatedHistory = [...lokalHistory];
+            const existingIndex = updatedHistory.findIndex(item => item.id === row.id);
+            if (existingIndex === -1) updatedHistory.push(row);
+            else updatedHistory[existingIndex] = row;
+            renderTable(updatedHistory);
+        });
         socket.on('LINE_MAPPINGS_UPDATE', mappings => {
             if (!Array.isArray(mappings)) return;
             applyLineFloorMappings(mappings);
